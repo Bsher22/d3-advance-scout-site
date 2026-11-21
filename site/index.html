@@ -33,6 +33,14 @@ table.ug td.hc i{display:block;font-style:normal;font-weight:500;font-size:9.5px
 table.ci td,table.ci th{text-align:right;white-space:nowrap}table.ci td:first-child,table.ci th:first-child{text-align:left;white-space:normal}table.ci td.l,table.ci th.l{text-align:left;white-space:normal}
 table.ci td.up{background:#e4eef8;font-weight:700}table.ci td.dn{background:#f4f1ea;color:#6b5a2e}table.ci td.d3{color:var(--mut)}table.ci tr.grp td{background:#f1f3f5;font-weight:700;text-transform:none;color:var(--ink)}
 .cichips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px}.cichip{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:150px;background:#fff}.cichip b{display:block;font-size:13px;color:var(--mut)}.cichip span{font-size:16px;font-weight:700}
+.pkbar{display:block}.pkset{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pkb{font:inherit;font-size:14.5px;font-weight:700;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}.pkb.on{background:var(--navy);border-color:var(--navy);color:#fff}.pkdesc{margin:0 0 10px;color:#44515d;max-width:860px}
+.prsec{border-left:8px solid var(--navy);padding:4px 0 4px 14px;margin:2px 0 14px}.prsec .ps1{font-size:12px;font-weight:700;color:var(--mut)}.prsec .ps2{font-size:24px;font-weight:800;line-height:1.15}.prsec .ps3{font-size:13.5px;color:#44515d;margin-top:2px}
+table.dug{width:100%;border-collapse:collapse}table.dug th,table.dug td{text-align:right;padding:5px 6px;border-bottom:1px solid #e3e8ec;font-size:13px;white-space:nowrap}table.dug th{font-size:11px;color:var(--mut);border-bottom:2px solid var(--ink)}table.dug .l{text-align:left}table.dug td.wrap{white-space:normal;min-width:190px}table.dug tr.grp td{text-align:left;background:#f1f3f5;font-weight:700;font-size:12px}
+.sprg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:10px}.sprc .spr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sprc .sph{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:2px}.sprc .sph b{font-size:15px}.sprc .sn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:12px}.sprc .sm{font-size:12px;color:var(--mut)}table.dug td.nm{white-space:nowrap!important}table.dug td:not(:last-child){white-space:nowrap}
+.sprc .spl{font-size:12px;font-weight:700;color:var(--mut);margin:4px 0 2px}.sprc svg{max-width:100%}
+.ktstack>.card{margin-bottom:10px}.ktstack ul.kt{columns:2 300px;column-gap:26px}.ktstack ul.kt>li{break-inside:avoid}
+.pr .ktstack>.card{break-inside:auto!important}
+@media print{.pkbar{display:none!important}.pr .pg.wide{page:wide}.pr .pg.dugout .pgt{font-size:20px}.pr .sprg{grid-template-columns:1fr 1fr 1fr;gap:7px}.pr .sprc{break-inside:avoid;padding:5px 9px;margin:0}.pr .sprc svg{max-width:112px}.pr .sprc .spl{font-size:10.5px;line-height:1.25}.pr .sprc .sph b{font-size:13.5px}.pr .ktstack>.card:last-child{break-inside:avoid!important}.pr .pg.dugout table.tb td{padding-top:3px;padding-bottom:3px}.pr .pg.wide table.dug td{font-size:13.5px;padding:5px 6px}.pr .pg.wide table.dug th{font-size:10.5px}.pr .prsec{break-after:avoid}.pr table.dug tr{break-inside:avoid}.pr .pg:last-child{break-after:auto}}
 .gds2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:22px 32px}.gds2 h4{margin:0 0 10px;font-size:16px}.gds2 .gdset{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .cfpos{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:2px 0 4px}
 .cfp{font:inherit;text-align:left;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 11px;cursor:pointer;color:var(--ink);min-height:74px}.cfp b{display:block;font-size:17px}.cfp .v{font-size:15px;font-weight:700}.cfp span{display:block;font-size:12.5px;color:var(--mut)}
@@ -429,9 +437,9 @@ window.__SC={index:function(d){IDX=d;},load:function(k,d){CACHE[k]=d;if(PENDING[
 var S={player:"",pscope:"",back:"roster",team:null,season:null,tab:"brief",hand:0,res:"all",type:"all",norm:"ring",minPA:20,kt:"all"};
 var TABS=[["game","Gameday"],["brief","1 · Briefing"],["card","2 · Scorecard"],["key","3 · By phase"],["roster","Players"],["hitters","Spray charts"],["run","Running game"],["bunt","Bunting"],["pit","Pitching & defense"],["use","Pitcher usage"],["overview","Team data"],["print","Full report"]];
 /* The top bar has six tabs. Views that belong together share one tab and are switched with the small row under it. */
-var NAV=[["game","Gameday",["game"]],["brief","Report",["brief"]],["match","Matchup",["match","depth"]],["roster","Hitters",["roster","huse","posn","hitters","bench","conf"]],["pit","Pitchers",["pit","use"]],
-         ["run","Running & bunting",["run","bunt"]],["card","More",["card","key","overview","coach","print"]]];
-var SUBL={coach:"Coach intel",huse:"Who plays when",conf:"Conference by position",match:"Us against them",depth:"Our depth chart",roster:"Players",posn:"Positioning card",bench:"Off the bench",hitters:"Spray charts",pit:"Staff & defense",use:"Who pitches when",run:"Running game",bunt:"Bunting",card:"Scorecard",key:"By phase",overview:"Team data",print:"Full report"};
+var NAV=[["game","Gameday",["game"]],["brief","Report",["brief","key","card","print"]],["match","Matchup",["match","depth"]],["overview","Team",["overview","coach"]],["roster","Hitters",["roster","huse","posn","hitters","bench","conf"]],["pit","Pitchers",["pit","use"]],
+         ["run","Running & bunting",["run","bunt"]]];
+var SUBL={coach:"Coach intel",huse:"Who plays when",conf:"Conference by position",match:"Us against them",depth:"Our depth chart",roster:"Players",posn:"Positioning card",bench:"Off the bench",hitters:"Spray charts",pit:"Staff & defense",use:"Who pitches when",run:"Running game",bunt:"Bunting",brief:"Quick read",card:"Scorecard",key:"By phase",overview:"Season numbers",print:"Printable report"};
 function navGroup(t){t=t==="player"?"roster":t;for(var i=0;i<NAV.length;i++)if(NAV[i][2].indexOf(t)>=0)return NAV[i];return NAV[1];}
 function subNav(){var g=navGroup(S.tab),cur=S.tab==="player"?"roster":S.tab,fold=FOLD[S.tab];
   if(g[2].length<2&&!fold)return"";
@@ -485,7 +493,7 @@ var SEC_TAB={coach:"gen",huse:"hit",conf:"hit",pit:"pit",use:"pit",run:"run",bun
 function secOf(txt,tab){var t=txt.toLowerCase();
   if(tab==="depth")return "us";
   if(tab==="conf"||tab==="huse")return "hit";
-  if(tab==="coach")return /when they run/.test(t)?"run":/when they bunt/.test(t)?"run":"gen";
+  if(tab==="coach")return /when they (run|bunt)/.test(t)?"run":"gen";
   if(/strength and schedule|results by opponent|built on|short version|three keys|beat you|beat them|graded areas|numbers hold up/.test(t))return "gen";
   if(/how we should do|game plan|suggested lineup|head to head|common opponents|side by side|our best nine/.test(t))return "us";
   if(/run production|how they score/.test(t))return "hit";
@@ -498,7 +506,7 @@ function secOf(txt,tab){var t=txt.toLowerCase();
 function colorCards(){var v=$("view"),seen={};if(!v)return;
   [].forEach.call(v.querySelectorAll(".card"),function(c){if(c.classList.contains("np")&&!c.querySelector(":scope > h3"))return;if(/top-[wt]/.test(c.className))return;
     var h=c.querySelector(":scope > h3, :scope > h2"),s=secOf(h?h.textContent:"",S.tab);c.setAttribute("data-sec",s);seen[s]=1;});
-  var n=$("tabs");if(n){var g=navGroup(S.tab)[0],m={game:"hit",brief:"gen",match:"us",roster:"hit",pit:"pit",run:"run",card:"gen"};n.setAttribute("data-sec",S.tab==="teams"?"gen":(m[g]||"gen"));}
+  var n=$("tabs");if(n){var g=navGroup(S.tab)[0],m={game:"hit",brief:"gen",match:"us",roster:"hit",pit:"pit",run:"run",overview:"gen"};n.setAttribute("data-sec",S.tab==="teams"?"gen":(m[g]||"gen"));}
   var names={hit:"Their hitters",pit:"Their pitching",run:"Running and bunting",def:"Catching and defense",us:"Our team",gen:"Overall picture"},ks=["hit","pit","run","def","us","gen"].filter(function(k){return seen[k];});
   if(ks.length>1&&S.tab!=="print"&&S.tab!=="game"&&!v.querySelector(".seclegend")){var lg=document.createElement("div");lg.className="seclegend np";lg.innerHTML=ks.map(function(k){return '<span data-sec="'+k+'"><i></i>'+names[k]+"</span>";}).join("");
     var first=v.querySelector(".card[data-sec]");while(first&&first.parentNode!==v)first=first.parentNode;if(first)v.insertBefore(lg,first);}}
@@ -567,7 +575,7 @@ function render(){renderTabs();if(S.tab==="teams"){showTeams();return;}var d=D()
   if(S.tab==="coach"&&ciNeedsLoad()){ciLoad();return;}
   if((S.tab==="match"||S.tab==="depth")&&grdNeedsLoad()){$("view").innerHTML='<div class="empty">Loading…</div>';grdLoad(render);return;}
   if((S.tab==="match"||S.tab==="depth"||S.tab==="game")&&usNeedsLoad()){$("view").innerHTML='<div class="empty">Loading our team…</div>';var uk=usGet()+"_"+S.season;loadTeam(usGet(),S.season,function(x){if(!x)USFAIL[uk]=1;render();});return;}
-  var v={brief:vBrief,card:vCard,print:vPrint,key:vKey,overview:vOverview,hitters:vHitters,run:vRun,bunt:vBunt,pit:vPit,use:vUse,roster:vRoster,game:vGame,posn:vPosn,bench:vBench,match:vMatch,depth:vDepth,conf:vConf,huse:vHuse,coach:vCoach}[S.tab]||vBrief;$("view").innerHTML=subNav()+(S.tab==="print"||S.tab==="game"||S.tab==="depth"?"":head(d))+v(d);foldCards();evenCols();colorCards();bind();if(S.tab==="match"||S.tab==="depth"){matchBind();grdBind();}if(S.tab==="conf")cfBind();if(S.tab==="huse")huBind();}
+  var v={brief:vBrief,card:vCard,print:vPrint,key:vKey,overview:vOverview,hitters:vHitters,run:vRun,bunt:vBunt,pit:vPit,use:vUse,roster:vRoster,game:vGame,posn:vPosn,bench:vBench,match:vMatch,depth:vDepth,conf:vConf,huse:vHuse,coach:vCoach}[S.tab]||vBrief;$("view").innerHTML=subNav()+(S.tab==="print"||S.tab==="game"||S.tab==="depth"?"":head(d))+v(d);foldCards();evenCols();colorCards();bind();if(S.tab==="print")[].forEach.call(document.querySelectorAll("[data-pk]"),function(b){b.onclick=function(){S.pk=b.getAttribute("data-pk");render();window.scrollTo(0,0);};});if(S.tab==="match"||S.tab==="depth"){matchBind();grdBind();}if(S.tab==="conf")cfBind();if(S.tab==="huse")huBind();}
 function head(d){var s=d.sum;return '<div style="margin-bottom:14px"><h2>'+esc(d.name)+' <span class="sub">'+esc(d.conf||"")+" · "+d.season+'</span></h2><div class="sub">'+s.w+"-"+s.l+(s.t?"-"+s.t:"")+" in "+s.g+" games with play-by-play · "+(s.rs/s.g).toFixed(1)+" runs scored / "+(s.ra/s.g).toFixed(1)+" allowed per game"+(s.rt?" · rated "+ord(s.rt.rank)+" of "+s.rt.of+" in D3 · schedule "+ord(s.rt.sosRank)+" toughest":"")+"</div></div>";}
 
 /* ---------- league ranks ---------- */
@@ -1861,12 +1869,6 @@ function mxPlan(U,d){var a=U.sum,b=d.sum,L=LG(),G={mound:[],plate:[],bases:[],fi
   var secs=[["mound","When they bat"],["plate","When we bat"],["bases","On the bases"],["field","Bunts and defense"]];
   var html='<div class="card"><h3>Game plan</h3><div class="grid g2 mxplan">'+secs.map(function(sc){return '<div data-sec="'+({mound:"hit",plate:"pit",bases:"run",field:"def"})[sc[0]]+'"><h4>'+sc[1]+'</h4>'+(G[sc[0]].length?'<ul class="bl">'+G[sc[0]].map(function(x){return "<li>"+x+"</li>";}).join("")+"</ul>":'<div class="note">Nothing here separates them from a typical D3 team.</div>')+"</div>";}).join("")+"</div></div>";
   html+=DP.html;
-  // our nine by starter
-  if(mxHasFp(U))html+=mxLineupCard(U,ps);
-  else if(ps.length){var hs=[["R","Right-handed starter"],["L","Left-handed starter"]],cols=hs.map(function(h){return mxBats(U,h[0]).slice(0,9);});
-    html+='<div class="card"><h3>Our best nine bats by who starts for them</h3><div style="overflow:auto"><table class="mx"><tr><th></th>'+hs.map(function(h){var who=ps.filter(function(x){return (x.p.t==="L"?"L":"R")===h[0];}).map(function(x){return mxLast(x.p.n);});return '<th class="l">'+h[1]+(who.length?" ("+who.join(", ")+")":" (none of their regular starters)")+"</th>";}).join("")+"</tr>"
-      +[0,1,2,3,4,5,6,7,8].map(function(r){return "<tr><td>"+(r+1)+"</td>"+cols.map(function(c){var h=c[r];return '<td class="l">'+(h?esc(h.p.n)+" <b>"+f3(h.v)+'</b> <span class="note">('+(h.sp?h.sp.pa:0)+")</span>":"–")+"</td>";}).join("")+"</tr>";}).join("")
-      +'</table></div><div class="note" style="margin-top:8px">OPS against that throwing hand, with plate appearances in brackets; small samples are pulled toward the hitter\'s season line. This ranks bats only and does not check that the nine cover every position.</div></div>';}
   return html;}
 var GRD={team:"",players:{},loaded:false,state:""},GRD_T=null;
 function grdNeedsLoad(){var f=usGet();return !!f&&(GRD.team!==f||!GRD.loaded);}
@@ -2090,6 +2092,45 @@ function ciSeason(d,L){var s=d.sum,g=s.g||1,b=line(s.bat&&s.bat[0])||{},lb=line(
   tags.sort(function(a,z){return z[1]-a[1];});M.type=tags.length?tags.slice(0,2).map(function(t){return t[0];}).join(" and "):"Balanced";M.tags=tags.map(function(t){return t[0];});
   return M;}
 function ciFmt(k,v){if(v==null||isNaN(v))return "–";return /^(avg|obp|slg|iso)$/.test(k)?f3(v):/^(sqz|r3)$|^r2\||^sac\|/.test(k)?pct(v,1,1):/^(k|bb|sbp|short|long|pen|subE|inh)$/.test(k)?pct(v,1,0):/^(arms|every|sqzn)$/.test(k)?String(v):k==="ips"?v.toFixed(1):v.toFixed(2);}
+function ciPool(Y,src,keys){var t=[0,0,0],l=[0,0,0];Y.forEach(function(r){keys.forEach(function(k){var a=(src==="r2"?(r.d.run||{}).r2:(r.d.bunt||{}).sac)||{},b=(IDX.league[r.y]||{})[src]||{};if(a[k])for(var j=0;j<3;j++)t[j]+=a[k][j];if(b[k])for(j=0;j<3;j++)l[j]+=b[k][j];});});
+  return{n:t[0],a:t[1],s:t[2],r:t[0]?t[1]/t[0]:null,d3:l[0]?l[1]/l[0]:null};}
+function ciYearsAbove(Y,src,keys,all){var c=0;Y.forEach(function(r){var a=ciPool([r],src,keys),b=ciPool([r],src,all);if(a.r!=null&&b.r!=null&&a.r>b.r)c++;});return c;}
+function ciP1(v){return v==null?"–":(100*v).toFixed(1)+"%";}
+function ciPattern(Y,src,word){var n=Y.length,o=[],all=ciPool(Y,src,["all"]),G=[["By outs",[["none out",["outs:0"],"with none out"],["one out",["outs:1"],"with one out"],["two outs",["outs:2"],"with two outs"]]],["By inning",[["innings 1 to 3",["inn:1-3"],"in innings 1 to 3"],["innings 4 to 6",["inn:4-6"],"in innings 4 to 6"],["the 7th on",["inn:7+"],"from the 7th on"]]],["By score",[["trailing",["score:T3","score:T1"],"when trailing"],["tied",["score:E"],"when tied"],["leading",["score:L1","score:L3"],"when leading"]]]];
+  if(all.r==null||all.a<8)return ['<span class="note">Too few tries over these seasons to read a pattern.</span>'];
+  o.push("<b>Overall:</b> "+all.a+" tries in "+all.n+" chances over "+n+" seasons, "+ciP1(all.r)+" of the time. A typical D3 team goes "+ciP1(all.d3)+"."+(src==="r2"?" Safe on "+pct(all.s,all.a,0)+".":""));
+  G.forEach(function(g){var rows=g[1].map(function(x){var p=ciPool(Y,src,x[1]);p.lab=x[0];p.keys=x[1];p.ph=x[2];return p;}).filter(function(p){return p.r!=null&&p.n>=30;});if(rows.length<2)return;
+    rows.sort(function(a,b){return b.r-a.r;});var hi=rows[0],lo=rows[rows.length-1];if(hi.r<all.r*1.2&&lo.r>all.r*.8){o.push("<b>"+g[0]+":</b> no real lean. "+rows.map(function(p){return p.lab+" "+ciP1(p.r);}).join(", ")+".");return;}
+    var yrs=ciYearsAbove(Y,src,hi.keys,["all"]);
+    o.push("<b>"+g[0]+": they "+word+" most "+hi.ph+".</b> "+rows.map(function(p){return p.lab+" "+ciP1(p.r)+(p.d3!=null?" (D3 "+ciP1(p.d3)+")":"");}).join(", ")+". Above their own average in "+yrs+" of "+n+" seasons"+(hi.d3!=null&&hi.r>=hi.d3*1.2?", and above D3 in that spot":"")+".");});
+  if(src==="sac"){var sl=[["the top two spots",["slot:1","slot:2"]],["spots 3 to 6",["slot:3","slot:4","slot:5","slot:6"]],["spots 7 to 9",["slot:7","slot:8","slot:9"]]].map(function(x){var p=ciPool(Y,src,x[1]);p.lab=x[0];return p;}).filter(function(p){return p.r!=null;});
+    if(sl.length>1){sl.sort(function(a,b){return b.r-a.r;});o.push("<b>By lineup spot: "+sl[0].lab+" bunt most.</b> "+sl.map(function(p){return p.lab+" "+ciP1(p.r)+(p.d3!=null?" (D3 "+ciP1(p.d3)+")":"");}).join(", ")+".");}}
+  return o;}
+function ciNames(d,m,fmt,k){return Object.keys(m).map(function(i){return{i:+i,v:m[i]};}).filter(function(x){return d.players[x.i]&&d.players[x.i].n.replace(/[^A-Za-z]/g,"").length>=3;}).sort(function(a,b){return k(b.v)-k(a.v);}).slice(0,4).map(function(x){return esc(d.players[x.i].n)+" "+fmt(x.v);});}
+function ciRunners(d){var m={},R=(d.run||{}).runners||{};Object.keys(R).forEach(function(i){if(R[i][1]>0)m[i]=R[i];});return m;}
+function ciBunters(d,kind){var m={};((d.bunt||{}).ev||[]).forEach(function(e){if(kind==="sqz"?!e[8]:e[7]!==kind)return;m[e[5]]=(m[e[5]]||0)+1;});return m;}
+function ciWhoTable(Y){var h='<div style="overflow:auto"><table class="mx ci"><tr><th></th>'+Y.map(function(r){return '<th class="l">'+r.y+"</th>";}).join("")+"</tr>";
+  function row(lab,fn){h+="<tr><td>"+lab+"</td>"+Y.map(function(r){var a=fn(r.d);return '<td class="l" style="white-space:normal;min-width:150px">'+(a.length?a.join("<br>"):"–")+"</td>";}).join("")+"</tr>";}
+  row("Who runs (safe of tries)",function(d){return ciNames(d,ciRunners(d),function(v){return v[2]+" of "+v[1];},function(v){return v[1];});});
+  row("Share of the tries by the top two",function(d){var m=ciRunners(d),a=Object.keys(m).map(function(i){return m[i][1];}).sort(function(x,y){return y-x;}),t=a.reduce(function(p,q){return p+q;},0);return t?[pct((a[0]||0)+(a[1]||0),t,0)+" of "+t]:[];});
+  row("Who sacrifices",function(d){return ciNames(d,ciBunters(d,"sac"),function(v){return String(v);},function(v){return v;});});
+  row("Who bunts for a hit",function(d){return ciNames(d,ciBunters(d,"hit"),function(v){return String(v);},function(v){return v;});});
+  return h+"</table></div>";}
+function ciByName(d){var m={};d.players.forEach(function(p,i){m[mxNorm(p.n)]=i;});return m;}
+function ciWhy(kind,hi,lo){var H=hi.d,Lo=lo.d,ln=ciByName(Lo),out=[];
+  function was(p,get,unit){var j=ln[mxNorm(p.n)];if(j==null)return "not on the "+lo.y+" team";var v=get(Lo,j);return (v==null?"no ":v+" ")+(v===1&&unit==="tries"?"try":unit)+" in "+lo.y;}
+  if(kind==="run"){var R=ciRunners(H),top=Object.keys(R).map(function(i){return{i:+i,v:R[i]};}).sort(function(a,b){return b.v[1]-a.v[1];}).slice(0,3);if(!top.length)return "";
+    return " In "+hi.y+": "+top.map(function(x){var p=H.players[x.i];return esc(p.n)+" "+x.v[1]+" tries ("+was(p,function(d,j){var r=((d.run||{}).runners||{})[j];return r?r[1]:0;},"tries")+")";}).join("; ")+".";}
+  if(kind==="pow"){var a=[];H.players.forEach(function(p,i){if(p.s&&p.s[0][0]>=40)a.push({p:p,hr:p.s[0][5],l:line(p.s[0])});});a.sort(function(x,y){return y.hr-x.hr||(y.l.slg-y.l.avg)-(x.l.slg-x.l.avg);});if(!a.length)return "";
+    var lb=0;Lo.players.forEach(function(p){if(p.s)lb=Math.max(lb,p.s[0][5]);});
+    return " In "+hi.y+": "+a.slice(0,3).map(function(x){return esc(x.p.n)+" "+x.hr+" HR, "+f3(x.l.slg)+" slugging ("+was(x.p,function(d,j){return d.players[j].s?d.players[j].s[0][5]:0;},"HR")+")";}).join("; ")+". The "+lo.y+" team's leader hit "+lb+".";}
+  if(kind==="sac"||kind==="sqz"){var B=ciBunters(H,kind==="sqz"?"sqz":"sac"),t2=Object.keys(B).map(function(i){return{i:+i,v:B[i]};}).sort(function(a,b){return b.v-a.v;}).slice(0,3);if(!t2.length)return "";
+    return " In "+hi.y+": "+t2.map(function(x){var p=H.players[x.i];return esc(p.n)+" "+x.v+" ("+was(p,function(d,j){return ciBunters(d,kind==="sqz"?"sqz":"sac")[j]||0;},"")+")";}).join("; ").replace(/ +in /g," in ")+".";}
+  if(kind==="bb"||kind==="k"){var c=[];H.players.forEach(function(p){if(p.s&&p.s[0][0]>=80){var l=line(p.s[0]);c.push({p:p,v:kind==="bb"?l.bb:l.k});}});c.sort(function(x,y){return y.v-x.v;});if(!c.length)return "";
+    return " In "+hi.y+", the regulars who "+(kind==="bb"?"walked":"struck out")+" most: "+c.slice(0,3).map(function(x){return esc(x.p.n)+" "+pc0(x.v)+" ("+(ln[mxNorm(x.p.n)]==null?"not on the "+lo.y+" team":"also there in "+lo.y)+")";}).join("; ")+".";}
+  if(kind==="ips"){var st=[];H.players.forEach(function(p){if(!p.p)return;var o2=0,n2=0;(p.p.ou||[]).forEach(function(u){if(u[8]===1){o2+=u[9];n2++;}});if(n2>=3)st.push({p:p,ip:o2/n2/3,n:n2});});st.sort(function(x,y){return y.n-x.n;});if(!st.length)return "";
+    return " In "+hi.y+": "+st.slice(0,3).map(function(x){return esc(x.p.n)+" "+x.ip.toFixed(1)+" innings a start over "+x.n+" starts ("+(ln[mxNorm(x.p.n)]==null?"not on the "+lo.y+" team":"also there in "+lo.y)+")";}).join("; ")+".";}
+  return "";}
 function vCoach(d){var ys=ciYears(),Y=[],o=[];ys.forEach(function(y){var dd=CACHE[S.team+"_"+y],L=IDX.league[y];if(dd&&L)Y.push({y:y,d:dd,M:ciSeason(dd,L)});});
   if(!Y.length)return '<div class="empty"><h2>No seasons to read</h2></div>';
   var n=Y.length,last=Y[n-1],span=Y[0].y+(n>1?" to "+last.y:"");
@@ -2098,16 +2139,18 @@ function vCoach(d){var ys=ciYears(),Y=[],o=[];ys.forEach(function(y){var dd=CACH
   function rng(a,f){return f(Math.min.apply(null,a))+" to "+f(Math.max.apply(null,a));}
   var tx=function(v){return v.toFixed(1)+"×";};
   /* what stays and what moves */
-  var always=[],moves=[],T=[["sbg","run","steal tries a game"],["r2|outs:2","run with two outs","of two-out chances to steal second"],["r2|inn:7+","run late","of chances from the 7th on"],["r2|score:T1","run when trailing by one or two","of those chances"],["sac|all","sacrifice bunt","of sacrifice spots"],["sac|inn:1-3","bunt early in games","of sacrifice spots in innings 1 to 3"],["sqz","squeeze","of squeeze spots"],["iso","hit for power","isolated power"],["bb","walk","walk rate"],["k","strike out","strikeout rate"]];
+  var always=[],moves=[],told={},T=[["sbg","run","steal tries a game"],["r2|outs:2","run with two outs","of two-out chances to steal second"],["r2|inn:7+","run late","of chances from the 7th on"],["r2|score:T1","run when trailing by one or two","of those chances"],["sac|all","sacrifice bunt","of sacrifice spots"],["sac|inn:1-3","bunt early in games","of sacrifice spots in innings 1 to 3"],["sqz","squeeze","of squeeze spots"],["iso","hit for power","isolated power"],["bb","walk","walk rate"],["k","strike out","strikeout rate"]];
   T.forEach(function(t){var a=xs(t[0]);if(a.length<Math.min(n,3))return;var mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),val=rng(vs(t[0]),function(v){return ciFmt(t[0],v);});
     if(mn>=1.2)always.push("<b>They "+t[1]+" more than a typical D3 team, every year.</b> "+tx(mn)+" to "+tx(mx)+" the D3 rate ("+val+" "+t[2]+").");
     else if(mx<=.8)always.push("<b>They "+t[1]+" less than a typical D3 team, every year.</b> "+tx(mn)+" to "+tx(mx)+" the D3 rate ("+val+" "+t[2]+").");
     else if(mx/Math.max(mn,.05)>=1.7&&(mx>=1.2||mn<=.8)){var hi=Y.filter(function(r){return r.M[t[0]].x===mx;})[0],lo=Y.filter(function(r){return r.M[t[0]].x===mn;})[0];
-      moves.push("<b>How much they "+t[1]+" changes.</b> "+tx(mx)+" the D3 rate in "+hi.y+", "+tx(mn)+" in "+lo.y+". That points to the roster, not a rule.");}});
+      var kind={sbg:"run","r2|outs:2":"run","r2|inn:7+":"run","r2|score:T1":"run","sac|all":"sac","sac|inn:1-3":"sac",sqz:"sqz",iso:"pow",bb:"bb",k:"k"}[t[0]];
+      moves.push("<b>How much they "+t[1]+" changes.</b> "+tx(mx)+" the D3 rate in "+hi.y+", "+tx(mn)+" in "+lo.y+". That points to the roster, not a rule."+(kind&&!told[kind+hi.y]?ciWhy(kind,hi,lo):""));if(kind)told[kind+hi.y]=1;}});
   var S2=[["ips","Starters go","innings a start",function(v){return v.toFixed(1);}],["relg","They use","relievers a game",function(v){return v.toFixed(1);}],["phg","They pinch hit","times a game",function(v){return v.toFixed(1);}],["prg","They pinch run","times a game",function(v){return v.toFixed(1);}],["dfg","They make","defensive changes a game",function(v){return v.toFixed(1);}]];
   S2.forEach(function(t){var a=vs(t[0]);if(a.length<Math.min(n,3))return;var mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),mean=a.reduce(function(p,q){return p+q;},0)/a.length;if(mean<.15)return;
     if((mx-mn)/mean<=.25)always.push("<b>"+t[1]+" about "+t[3](mean)+" "+t[2]+", every year.</b> Range "+rng(a,t[3])+".");
-    else if((mx-mn)/mean>=.6)moves.push("<b>"+t[1]+" anywhere from "+t[3](mn)+" to "+t[3](mx)+" "+t[2]+", depending on the year.</b> Not a fixed habit.");});
+    else if((mx-mn)/mean>=.6){var hiY=Y.filter(function(r){return r.M[t[0]].v===mx;})[0],loY=Y.filter(function(r){return r.M[t[0]].v===mn;})[0];
+      moves.push("<b>"+t[1]+" anywhere from "+t[3](mn)+" to "+t[3](mx)+" "+t[2]+", depending on the year.</b> Not a fixed habit. Most in "+hiY.y+", least in "+loY.y+"."+(t[0]==="ips"&&hiY&&loY?ciWhy("ips",hiY,loY):""));}});
   var types=Y.map(function(r){return r.M.type;}),cnt={};Y.forEach(function(r){r.M.tags.forEach(function(t){cnt[t]=(cnt[t]||0)+1;});});
   var core=Object.keys(cnt).filter(function(k){return cnt[k]>=Math.max(2,n-1);}),hd=core.length?"A "+core.join(" and ").toLowerCase()+" offense, year after year":(types.every(function(t){return t===types[0];})?types[0]+" offense every year":"The offense has taken a different shape each year");
   o.push('<div class="card"><h3>What kind of offense, '+span+'</h3><div class="ttr">'+hd+'.</div><div class="cichips">'+Y.map(function(r){return '<div class="cichip"><b>'+r.y+" · "+r.M.rec+(r.M.rank?" · "+ord(r.M.rank)+" of "+r.M.of:"")+"</b><span>"+r.M.type+"</span><div class=\"note\">"+r.M.rpg.v.toFixed(1)+" runs a game (D3 "+r.M.rpg.b.toFixed(1)+")</div></div>";}).join("")+"</div>"
@@ -2120,7 +2163,9 @@ function vCoach(d){var ys=ciYears(),Y=[],o=[];ys.forEach(function(y){var dd=CACH
     return h+"</table></div>"+(note?'<div class="note" style="margin-top:8px">'+note+"</div>":"")+"</div>";}
   var key='Blue = at least 20% above the D3 rate that season. Tan = at least 20% below. Hover a number for the exact multiple.';
   o.push(tbl("The offense by season",["Scoring",["rpg","Runs a game"],["avg","Batting average"],["obp","On-base"],["slg","Slugging"],["iso","Isolated power (slugging minus average)"],["hrg","Home runs a game"],"Plate approach",["bb","Walk rate"],["k","Strikeout rate"],"Pressure",["sbg","Steal tries a game"],["sbp","Steals safe"],["bg","Bunts a game"]],key));
+  o.push('<div class="card"><h3>When they run: what '+n+' seasons show</h3><ul class="bl">'+ciPattern(Y,"r2","run").map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul><h4 style="margin:14px 0 6px">Who does it, year by year</h4>'+ciWhoTable(Y).replace(/<tr><td>Who sacrifices[\s\S]*?<\/table>/,"</table>")+'<div class="note" style="margin-top:8px">Seasons are added together so one odd year does not set the pattern. A chance is a runner on first with second base open.</div></div>');
   o.push(tbl("When they run: tries to steal second, as a share of chances",["Overall",["r2|all","All chances"],["r3","Tries for third"],"By outs",["r2|outs:0","No outs"],["r2|outs:1","One out"],["r2|outs:2","Two outs"],"By inning",["r2|inn:1-3","Innings 1 to 3"],["r2|inn:4-6","Innings 4 to 6"],["r2|inn:7+","7th on"],"By score",["r2|score:T3","Trailing by 3 or more"],["r2|score:T1","Trailing by 1 or 2"],["r2|score:E","Tied"],["r2|score:L1","Leading by 1 or 2"],["r2|score:L3","Leading by 3 or more"]],"A chance is a runner on first with second base open. "+key));
+  o.push('<div class="card"><h3>When they bunt: what '+n+' seasons show</h3><ul class="bl">'+ciPattern(Y,"sac","bunt").map(function(x){return "<li>"+x+"</li>";}).join("")+'</ul><h4 style="margin:14px 0 6px">Who does it, year by year</h4>'+ciWhoTable(Y).replace(/<tr><td>Who runs[\s\S]*?(?=<tr><td>Who sacrifices)/,"")+'<div class="note" style="margin-top:8px">A sacrifice spot is a runner on first or second with fewer than two outs.</div></div>');
   o.push(tbl("When they bunt: sacrifice tries, as a share of sacrifice spots",["Overall",["sac|all","All spots"],["sqz","Squeeze tries"],["sqzn","Squeeze tries (count)"],"By inning",["sac|inn:1-3","Innings 1 to 3"],["sac|inn:4-6","Innings 4 to 6"],["sac|inn:7+","7th on"],"By score",["sac|score:T1","Trailing by 1 or 2"],["sac|score:E","Tied"],["sac|score:L1","Leading by 1 or 2"],"By lineup spot",["sac|slot:1","Leadoff"],["sac|slot:2","2nd"],["sac|slot:3","3rd"],["sac|slot:4","4th"],["sac|slot:5","5th"],["sac|slot:6","6th"],["sac|slot:7","7th"],["sac|slot:8","8th"],["sac|slot:9","9th"]],"A sacrifice spot is a runner on first or second with fewer than two outs. "+key));
   o.push(tbl("Running the game: bench and pitching",["Lineup and bench",["every","Players starting 80% or more of the games"],["phg","Pinch hitters a game"],["prg","Pinch runners a game"],["dfg","Defensive changes a game"],["subE","Substitutions made by the 6th inning"],"Pitching",["ips","Innings per start"],["short","Starts ended before the 5th"],["long","Starts of 6 innings or more"],["relg","Relievers a game"],["pen","Share of innings from the bullpen"],["inh","Relievers brought in with runners on"],["arms","Pitchers with 10 or more innings"]],"There is no D3 average for these, so read them across the seasons. Substitutions come from the play-by-play text and miss changes the scorer did not write down."));
   o.push('<div class="note" style="margin:4px 2px 12px">This reads '+n+" season"+(n>1?"s":"")+" as one coaching staff. The data does not say who the head coach was, so if the coach changed in this span, read the seasons before and after the change separately.</div>");
@@ -2648,7 +2693,7 @@ function vBrief(d){
   o.push('<div class="card brief"><h3>The short version</h3><p class="vh">'+v.h+'</p><p class="vs">'+v.sub+"</p></div>");
   o.push('<div class="card"><h3>Three keys</h3>'+(keys.length?'<div class="keys">'+keys.map(function(x,i){return '<div class="keyc k-'+x.k+'"><div class="kn">'+(i+1)+'</div><span class="ktag">'+KT_LAB[x.k]+"</span><p>"+tidy(x.b||x.t)+"</p></div>";}).join("")+"</div>":'<div class="note">Nothing about this team stands out from the D3 norm.</div>')+"</div>");
   o.push('<div class="grid g2"><div class="card top-t"><h3 class="c-t">How they beat you</h3>'+(PR?briefList(T,5,keys):briefShort(T,6,keys,2))+'</div><div class="card top-w"><h3 class="c-w">How you beat them</h3>'+(PR?briefList(W,5,keys):briefShort(W,6,keys,2))+"</div></div>");
-  if(PR)o.push('<div class="card"><h3>Good to know</h3>'+briefList(N,2)+"</div>");
+  if(PR){if(!QUICK)o.push('<div class="card"><h3>Good to know</h3>'+briefList(N,2)+"</div>");}
   else o.push('<div class="doors np"><button data-go="roster"><b>Hitters</b><span>each hitter, spray charts, career</span></button><button data-go="pit"><b>Pitchers</b><span>the staff, who pitches when</span></button>'
     +'<button data-go="run"><b>Running &amp; bunting</b><span>when they go, by the book</span></button><button data-go="card"><b>Scorecard</b><span>every area graded against D3</span></button></div>'
     +'<details class="more card"><summary>Good to know</summary>'+briefList(N,5)+"</details>");
@@ -2664,16 +2709,69 @@ function vCard(d){
   o.push(vBook(d));
   return o.join("");
 }
-var PR=false;
+var PR=false,QUICK=false;
 function fmtDate(iso){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p=(iso||"").split("-");return p.length===3?m[+p[1]-1]+" "+(+p[2])+", "+p[0]:"";}
-function vPrint(d){var keep=S.kt;S.kt="all";PR=true;
-  var s=d.sum,ds=d.games.map(function(g){return g[0];}).filter(Boolean).sort(),tag='<span class="pgteam">'+esc(d.name)+" · "+d.season+"</span>";
+var PKS=[["meeting","Team meeting","Two packets, each starting on its own page: one for the pitchers and catchers (their hitters, running and bunting) and one for the position players (their pitchers, their defense, where to play their hitters)."],
+  ["gameday","Game day package","Sheets to print and hang in the dugout: the positioning card, their hitters and their pitchers on one page each, spray charts, running and bunting, and the bench."],
+  ["quick","Quick brief","The summary only: the three keys, what they do well, where to attack them."],
+  ["full","Full scouting report","Everything, in order, for the coaching staff."]];
+function prApproach(l){if(!l||l.pa<40)return "Little to go on";if(l.bb>=.13)return "Make him throw strikes";if(l.k<=.12)return "Put it in play, he does not miss bats";if(l.k>=.25&&l.bb<=.07)return "Tough at-bat: be ready early, shorten up with two strikes";if(l.k>=.25)return "Strikeout stuff: shorten up with two strikes";if(l.bb<=.05)return "Throws strikes: be ready to hit early";return "No big edge either way";}
+function prHitTable(d){var lu=gdLikely(d),inl={},rest=[];lu.forEach(function(i){if(i!=null)inl[i]=1;});
+  d.players.forEach(function(p,i){if(!inl[i]&&p.s&&p.s[0][0]>=20)rest.push(i);});rest.sort(function(x,y){return d.players[y].s[0][0]-d.players[x].s[0][0];});
+  function row(i,spot){var p=d.players[i],l=line(p.s[0])||{},vr=line(p.s[2]),vl=line(p.s[1]),rn=d.run.runners[i],bn=d.bunt.batters[i],bs=d.bip.filter(function(b){return b[0]===i;});
+    function sp(v){return v&&v.pa>=15?f3(opsOf(v)):"–";}
+    return "<tr><td><b>"+(spot||"")+'</b></td><td>'+esc(p.num||"")+'</td><td class="l nm"><b>'+esc(p.n)+"</b></td><td>"+(p.b||"–")+"</td><td>"+l.pa+"</td><td>"+f3(l.avg)+"</td><td>"+f3(l.obp)+"</td><td>"+f3(l.slg)+"</td><td>"+l.hr+"</td><td>"+pc0(l.k)+"</td><td>"+pc0(l.bb)+"</td><td>"+sp(vr)+"</td><td>"+sp(vl)+"</td><td>"+(rn&&rn[1]?rn[2]+" of "+rn[1]:"–")+"</td><td>"+(bn&&bn[0]?bn[0]:"–")+'</td><td class="l wrap">'+hitterNote(p,tend(p,bs))+"</td></tr>";}
+  var hd='<tr><th>Spot</th><th>#</th><th class="l">Hitter</th><th>B</th><th>PA</th><th>AVG</th><th>OBP</th><th>SLG</th><th>HR</th><th>K%</th><th>BB%</th><th>OPS vs RHP</th><th>OPS vs LHP</th><th>Steals</th><th>Bunts</th><th class="l">Where he hits it</th></tr>';
+  return '<div class="card keep"><h3>Their hitters</h3><table class="dug">'+hd+lu.map(function(i,k){return i==null?"":row(i,k+1);}).join("")
+    +(rest.length?'<tr class="grp"><td colspan="16">Off the bench</td></tr>'+rest.slice(0,6).map(function(i){return row(i,"");}).join(""):"")
+    +'</table><div class="note" style="margin-top:6px">The first nine are in the spots they bat most. Steals are safe of tries. OPS against a pitcher hand is shown from 15 plate appearances.</div></div>';}
+function prPitTable(d){var st=staff(d).filter(function(x){return x.q.o>=15;}),U=usage(d),role={};U.rows.forEach(function(x){role[x.pi]=x.role;});
+  if(!st.length)return "";function isSt(x){return x.q.gs>=2&&x.q.gs>=x.q.g*.5;}st.sort(function(a,b){return isSt(b)-isSt(a)||b.q.o-a.q.o;});var sep=false;
+  function row(x){var q=x.q,l=x.l,tt=q.tt?ttRead(q.tt.map(line)):"";function sp(v){return v&&v.pa>=15?f3(opsOf(v)):"–";}
+    var note=prApproach(l)+(tt&&tt!=="Holds his level"?". "+tt:"");
+    return '<tr><td>'+esc(x.p.num||"")+'</td><td class="l nm"><b>'+esc(x.p.n)+"</b></td><td>"+(x.p.t||"–")+'</td><td class="l nm">'+esc(role[x.i]||(isSt(x)?"Starter":"Reliever"))+"</td><td>"+ipTxt(q.o)+"</td><td>"+pc0(l.k)+"</td><td>"+pc0(l.bb)+"</td><td>"+f3(l.avg)+"</td><td>"+sp(x.vr)+"</td><td>"+sp(x.vl)+"</td><td>"+(q.sb[0]?q.sb[1]+" of "+q.sb[0]:"–")+'</td><td class="l wrap">'+note+".</td></tr>";}
+  var rows="";st.forEach(function(x){if(!sep&&!isSt(x)){sep=true;rows+='<tr class="grp"><td colspan="12">Bullpen</td></tr>';}rows+=row(x);});
+  return '<div class="card keep"><h3>Their pitchers</h3><table class="dug"><tr><th>#</th><th class="l">Pitcher</th><th>T</th><th class="l">Role</th><th>IP</th><th>K%</th><th>BB%</th><th>AVG</th><th>OPS by RHB</th><th>OPS by LHB</th><th>Steals off him</th><th class="l">How to go at him</th></tr><tr class="grp"><td colspan="12">Starters</td></tr>'+rows
+    +'</table><div class="note" style="margin-top:6px">Pitchers with five or more innings, starters first. Steals are safe of tries with him on the mound.</div></div>';}
+function prRunBunt(d){var rn=[],bn=[];Object.keys(d.run.runners||{}).forEach(function(i){var r=d.run.runners[i];if(r[1]>0&&d.players[i])rn.push({p:d.players[i],r:r});});rn.sort(function(a,b){return b.r[1]-a.r[1];});
+  Object.keys(d.bunt.batters||{}).forEach(function(i){var r=d.bunt.batters[i];if(r[0]>0&&d.players[i])bn.push({p:d.players[i],r:r});});bn.sort(function(a,b){return b.r[0]-a.r[0];});
+  return '<div class="grid g2"><div class="card"><h3>Their running game</h3>'+insList(runInsights(d).slice(0,6))+(rn.length?'<table class="dug" style="margin-top:8px"><tr><th class="l">Runner</th><th>Tries</th><th>Safe</th><th>Chances</th><th>Goes</th></tr>'+rn.slice(0,8).map(function(x){return '<tr><td class="l"><b>'+esc(x.p.n)+"</b></td><td>"+x.r[1]+"</td><td>"+x.r[2]+"</td><td>"+x.r[0]+"</td><td>"+pct(x.r[1],x.r[0],0)+"</td></tr>";}).join("")+"</table>":"")+"</div>"
+    +'<div class="card"><h3>Their bunting</h3>'+insList(buntInsights(d).slice(0,6))+(bn.length?'<table class="dug" style="margin-top:8px"><tr><th class="l">Hitter</th><th>Bunts</th><th>Sacrifices</th><th>For a hit</th></tr>'+bn.slice(0,8).map(function(x){return '<tr><td class="l"><b>'+esc(x.p.n)+"</b></td><td>"+x.r[0]+"</td><td>"+(x.r[1]||"–")+"</td><td>"+(x.r[2]||"–")+"</td></tr>";}).join("")+"</table>":"")+"</div></div>";}
+function prSprays(d){var lu=gdLikely(d).filter(function(i){return i!=null;});
+  return '<div class="sprg">'+lu.map(function(i,k){var p=d.players[i],rows=[{d:d,i:i,p:p}],R=pbips(rows,{hand:2}),Lh=pbips(rows,{hand:1}),l=line(p.s[0])||{};
+    return '<div class="card sprc"><div class="sph"><span class="sn">'+(k+1)+"</span><b>"+esc(p.n)+'</b><span class="sm">'+[p.num?"#"+esc(p.num):"",p.b?"bats "+p.b:"",f3(l.avg)+" / "+f3(l.obp)+" / "+f3(l.slg)].filter(Boolean).join(" · ")+'</span></div><div class="spr2"><div><div class="spl">vs RHP · '+R.length+" balls in play</div>"+spray(R,S.norm)+'</div><div><div class="spl">vs LHP · '+Lh.length+" balls in play</div>"+spray(Lh,S.norm)+"</div></div></div>";}).join("")+"</div>";}
+function prUse(d){var U=usage(d);if(!U.rows.length)return '<div class="card"><div class="note">No outing-by-outing data for this team.</div></div>';
+  return '<div class="card"><h3>How they use the staff</h3>'+insList(usageInsights(d))+"</div>"+useRecentCard(d,U).replace('<div class="card">','<div class="card keep">')+'<div class="card keep"><h3>Roles and workload</h3>'+useTable(d,U)+"</div>";}
+function ktGroupOnly(d,gi){var all=allItems(d),g=KT_GROUPS[gi];return '<div class="ktstack">'+g[1].map(function(sc){var it=all.filter(function(x){return x.sec===sc[0];});
+    return '<div class="card"><h3>'+sc[1]+ktPills(ktCount(it))+"</h3>"+(it.length?'<ul class="kt">'+it.map(ktItem).join("")+"</ul>":'<div class="note">Nothing unusual here.</div>')+"</div>";}).join("")+"</div>";}
+function vPrint(d){var keep=S.kt;S.kt="all";PR=true;var pk=S.pk||"full",P=PKS.filter(function(x){return x[0]===pk;})[0]||PKS[3];
+  var s=d.sum,ds=d.games.map(function(g){return g[0];}).filter(Boolean).sort(),tag='<span class="pgteam">'+esc(d.name)+" · "+d.season+" · "+P[1]+"</span>";
   var leg='<div class="legend lgp"><span class="lg k-t">Threat – a strength of theirs to plan around</span><span class="lg k-w">Attack – a weakness to go after</span><span class="lg k-i">Note – a tendency worth knowing</span></div>';
-  var title='<div class="rtitle"><div class="rt1">Advance scouting report</div><div class="rt2">'+esc(d.name)+(d.conf?' <span>'+esc(d.conf)+"</span>":"")+" · "+d.season+'</div><div class="rt3">'+s.w+"-"+s.l+(s.t?"-"+s.t:"")+" · "+(s.rs/s.g).toFixed(1)+" runs scored and "+(s.ra/s.g).toFixed(1)+" allowed a game"+(s.rt?" · rated "+ord(s.rt.rank)+" of "+s.rt.of+" in D3":"")+'</div><div class="rt4">Built from play-by-play of '+s.g+" games"+(ds.length?", "+fmtDate(ds[0])+" to "+fmtDate(ds[ds.length-1]):"")+". Report generated "+fmtDate(new Date().toISOString().slice(0,10))+".</div>"+leg+"</div>";
-  function pg(n,t,body,first){return '<div class="pg"><h2 class="pgt">'+n+" · "+t+(first?"":tag)+"</h2>"+body+"</div>";}
-  var h=title+pg(1,"Briefing",vBrief(d),true)+pg(2,"Scorecard",vCard(d))+pg(3,"By phase of the game",vKey(d))+pg(4,"Pitchers, catchers and defense",vPit(d))+pg(5,"Pitcher usage",vUse(d))+pg(6,"Hitters and run production",vOverview(d))+pg(7,"Positioning card",vPosn(d))+(benchData(d)&&benchData(d).n?pg(8,"Off the bench",vBench(d)):"");
-  document.title="Scouting report - "+d.name+" "+d.season;
-  S.kt=keep;PR=false;return '<div class="tools"><button class="btn" onclick="window.print()">Print or save as PDF</button><span class="note">Spray charts and the running and bunting detail stay on their own tabs.</span></div><div class="pr">'+h+"</div>";}
+  function title(what){return '<div class="rtitle"><div class="rt1">'+what+'</div><div class="rt2">'+esc(d.name)+(d.conf?' <span>'+esc(d.conf)+"</span>":"")+" · "+d.season+'</div><div class="rt3">'+s.w+"-"+s.l+(s.t?"-"+s.t:"")+" · "+(s.rs/s.g).toFixed(1)+" runs scored and "+(s.ra/s.g).toFixed(1)+" allowed a game"+(s.rt?" · rated "+ord(s.rt.rank)+" of "+s.rt.of+" in D3":"")+'</div><div class="rt4">Built from play-by-play of '+s.g+" games"+(ds.length?", "+fmtDate(ds[0])+" to "+fmtDate(ds[ds.length-1]):"")+". Generated "+fmtDate(new Date().toISOString().slice(0,10))+".</div>"+leg+"</div>";}
+  var n=0;function pg(t,body,cls,lead){n++;return '<div class="pg'+(cls?" "+cls:"")+'">'+(lead||"")+'<h2 class="pgt">'+n+" · "+t+(lead?"":tag)+"</h2>"+body+"</div>";}
+  function part(a,b,c){return '<div class="prsec"><div class="ps1">'+a+'</div><div class="ps2">'+b+'</div><div class="ps3">'+c+"</div></div>";}
+  var hasBench=benchData(d)&&benchData(d).n,h;
+  if(pk==="quick"){QUICK=true;h=pg("The short version",vBrief(d),"",title("Quick brief"));QUICK=false;}
+  else if(pk==="meeting"){
+    h=pg("What their offense does",ktGroupOnly(d,1)+ttoCard(d).replace('<div class="card','<div class="card keep'),"",title("Team meeting")+part("Meeting 1","Pitchers and catchers","Their hitters one by one, how they score, when they run and when they bunt."))
+      +pg("Their hitters, one by one",prHitTable(d),"wide")
+      +pg("Their running and bunting",prRunBunt(d))
+      +(hasBench?pg("Off their bench",vBench(d)):"");
+    h+=pg("What their pitchers and defense do",ktGroupOnly(d,2),"",title("Team meeting")+part("Meeting 2","Position players","Their pitchers one by one, who comes out of the bullpen, where they are weak in the field, and where to play their hitters."))
+      +pg("Their pitchers, one by one",prPitTable(d)+runOnCard(d),"wide")
+      +pg("Who pitches when",prUse(d))
+      +pg("Where to play their hitters",vPosn(d));}
+  else if(pk==="gameday"){
+    h=pg("Positioning card",vPosn(d),"dugout",title("Game day package"))
+      +pg("Their hitters",prHitTable(d),"wide dugout")
+      +pg("Their pitchers",prPitTable(d)+runOnCard(d),"wide dugout")
+      +pg("Spray charts by pitcher hand",prSprays(d),"wide dugout")
+      +pg("Their running and bunting",prRunBunt(d),"dugout")
+      +(hasBench?pg("Off their bench",vBench(d),"dugout"):"");}
+  else h=pg("Briefing",vBrief(d),"",title("Advance scouting report"))+pg("Scorecard",vCard(d))+pg("By phase of the game",vKey(d))+pg("Pitchers, catchers and defense",vPit(d))+pg("Pitcher usage",vUse(d))+pg("Hitters and run production",vOverview(d))+pg("Positioning card",vPosn(d))+(hasBench?pg("Off the bench",vBench(d)):"");
+  document.title=P[1]+" - "+d.name+" "+d.season;
+  S.kt=keep;PR=false;
+  return '<div class="tools pkbar"><div class="pkset">'+PKS.map(function(x){return '<button class="pkb'+(x[0]===pk?" on":"")+'" data-pk="'+x[0]+'" aria-pressed="'+(x[0]===pk)+'">'+x[1]+"</button>";}).join("")+'</div><div class="pkdesc">'+P[2]+'</div><div><button class="btn" onclick="window.print()">Print or save as PDF</button> <span class="note">'+n+" section"+(n>1?"s":"")+". In the print dialog choose Letter paper; sheets marked landscape turn themselves.</span></div></div><div class=\"pr\">"+h+"</div>";}
 
 /* ---------- overview ---------- */
 function vOverview(d){
