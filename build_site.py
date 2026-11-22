@@ -20,6 +20,8 @@ def main():
     if os.path.exists(os.path.join(SRC, "sw.js")):          # keeps opened pages usable with no signal
         shutil.copy2(os.path.join(SRC, "sw.js"), os.path.join(OUT, "sw.js"))
     shutil.copy2(os.path.join(SRC, "data", "index.js"), os.path.join(OUT, "data", "index.js"))
+    if os.path.exists(os.path.join(SRC, "data", "transfers.js")):      # confirmed transfers (optional)
+        shutil.copy2(os.path.join(SRC, "data", "transfers.js"), os.path.join(OUT, "data", "transfers.js"))
     src_t = os.path.join(SRC, "data", "t")
     want = {f for f in os.listdir(src_t) if f.endswith(".js")}
     n = b = 0
