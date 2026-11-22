@@ -108,7 +108,7 @@ table.mx td.note{white-space:normal;min-width:130px}.mxd>div+div{margin-top:16px
 thead{display:table-header-group}
 tbody tr:nth-child(-n+2){break-after:avoid}tbody tr:nth-last-child(-n+3){break-before:avoid}
 h3+*,h4+*,h2.grp+*,h2.pgt+*{break-before:avoid}ul.kt li:last-child,ul.ins li:last-child,ul.bl li:last-child{break-before:avoid}h4,p:has(+div>table),p:has(+table){break-after:avoid}
-.pr .pg:has(>.ktbar) .g2{display:block;columns:2;column-gap:9px;margin-bottom:0}.pr .pg:has(>.ktbar) .g2>.card{margin-bottom:9px;break-inside:auto}}
+.pr .pg:has(>.pgb>.ktbar) .g2{display:block;columns:2;column-gap:9px;margin-bottom:0}.pr .pg:has(>.pgb>.ktbar) .g2>.card{margin-bottom:9px;break-inside:auto}}
 @media print{.card.fold.shut>.cbody{display:block}.card.fold>.cpv{display:none!important}.card.fold>h3:after{display:none}}
 main{max-width:1320px;margin:0 auto;padding:18px 20px 60px}
 h2{font-size:20px;margin:0 0 2px}
@@ -350,6 +350,23 @@ details.gdd{font-size:14px;color:#44515d;line-height:1.4}details.gdd summary{cur
 .trc{display:inline-block;font-size:11.5px;font-weight:600;color:#7a4b00;background:#fdf1dc;border:1px solid #f0d49b;border-radius:4px;padding:0 6px;line-height:1.5}
 .pkf{margin-top:auto;padding-top:2px;font-size:7.5px;color:#44515d;display:flex;gap:2px 8px;align-items:center;white-space:nowrap}.pkf+.pkf{margin-top:1px;padding-top:0}.pkf span{display:inline-flex;align-items:center;gap:2px}.pkf svg{width:9px;height:9px}.pkf .pw{width:8px;height:8px;border-width:1.3px}
 .pr .pktg{gap:.45in .6in;justify-content:center;width:5.7in;margin:.25in auto 0}.pr .pkt{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{.pr h2.pgt[role="button"]{cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 10px;border-radius:8px;background:#fff;border:1px solid #dfe5ea}
+.pr h2.pgt[role="button"]:after{content:"";margin-left:auto;flex:0 0 auto;width:10px;height:10px;border-right:2.5px solid #5d6b78;border-bottom:2.5px solid #5d6b78;transform:rotate(-135deg);transition:transform .15s}
+.pr .shut>h2.pgt[role="button"]:after{transform:rotate(45deg)}.pr h2.pgt[role="button"]:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.pr .pg.shut>.pgb,.pr .pgg.shut>.pggt,.pr .pgg.shut>.pg{display:none!important}.pr .pg.shut,.pr .pgg.shut{margin-bottom:10px}.pr .pg.shut>h2.pgt,.pr .pgg.shut>h2.pgt{margin-bottom:0}
+.pr .pgg{margin-bottom:26px}.pr .pgg>.pg{display:none;margin-bottom:14px}.pr .pgg>.pg.act{display:block}.pr .pgg>.pg>h2.pgt{font-size:15px;color:#5d6b78;margin:0 0 8px}
+.pr .pggt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}}
+@media print{.pggh,.pggt,[data-pgall]{display:none!important}.pgb,.pgg{display:contents}.pgb>*:first-child{break-before:avoid}}
+.aud-pc{--aud:#6b3590}.aud-pp{--aud:#1c5d99}
+.mth{border-top:10px solid var(--aud);padding-top:12px;margin:0 0 14px}.mth .mt1{font-size:30px;font-weight:700;line-height:1.1;color:var(--aud)}.mth .mt2{font-size:17px;font-weight:600;margin-top:5px;padding-bottom:10px;border-bottom:1px solid #999}
+.mtk{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:#333;margin-top:8px}.mtk i{display:inline-block;width:9px;height:9px;margin-right:5px}
+.pg[class*="aud-"]>h2.pgt{display:flex;align-items:flex-end;gap:10px;border-left:5px solid var(--aud);border-bottom:1px solid #bbb;padding:0 0 4px 10px;border-radius:0;background:none}
+.pg[class*="aud-"]>h2.pgt .audw{margin-left:auto;font-size:12px;font-weight:600;color:var(--aud);white-space:nowrap}
+.mth,.pg[class*="aud-"]>h2.pgt{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media screen{.pr .pg[class*="aud-"]>h2.pgt[role="button"]{border-width:0 0 1px 5px;border-style:solid;border-color:#bbb;border-left-color:var(--aud);background:none;border-radius:0;padding:4px 4px 6px 10px;align-items:center}.pr .pg[class*="aud-"]>h2.pgt[role="button"]:after{margin-left:6px}}
+@media print{.mth{border-top-width:8px;padding-top:9px;margin-bottom:10px}.mth .mt1{font-size:26px}.mth .mt2{font-size:14px;padding-bottom:7px}.mtk{font-size:10px;margin-top:6px}.pg[class*="aud-"]>h2.pgt{margin-bottom:7px}.pg[class*="aud-"]>h2.pgt .audw{font-size:10.5px}}
+@media screen{.pr{display:none!important}}
+.pkgrid{align-items:stretch}.pkcard{display:flex;flex-direction:column}.pkcard p{margin:0 0 8px;font-size:14px}.pkcard ul{margin:0 0 14px;padding-left:18px;font-size:13.5px;color:#44515d;line-height:1.5}.pkcard .btn{margin-top:auto;align-self:flex-start}
 .dfbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 table.dft{width:100%;border-collapse:collapse}table.dft th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#5d6b78;padding:4px 8px;border-bottom:2px solid #12263a;text-align:center}table.dft th.l,table.dft td.l{text-align:left}
 table.dft td{padding:7px 8px;border-bottom:1px solid #e3e8ec;vertical-align:middle}table.dft tr.sub td{border-top:0}table.dft tr.grp td{background:#eef1f3;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:#44515d;padding:4px 8px}
@@ -420,7 +437,7 @@ svg text{font-family:inherit}
 .rt3{font-size:15px;margin-top:4px}.rt4{font-size:12px;color:var(--mut);margin:4px 0 10px}
 .pgteam{float:right;font-size:12px;font-weight:600;color:var(--mut)}.lgp{margin:0 0 10px}
 @page wide{size:11in 8.5in}
-@page{size:letter;margin:.45in .45in .6in;@bottom-left{content:"D3 Advance Scout";font:9px Inter,system-ui,sans-serif;color:#5d6b78}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9px Inter,system-ui,sans-serif;color:#5d6b78}}
+@page{size:letter;margin:.45in .45in .6in;@top-left{content:" "}@bottom-left{content:"D3 Advance Scout";font:9px Inter,system-ui,sans-serif;color:#5d6b78}@bottom-right{content:"Page " counter(page) " of " counter(pages);font:9px Inter,system-ui,sans-serif;color:#5d6b78}}
 @media print{header,nav,.tools,details{display:none!important}body{background:#fff;font-size:11px}
 main,#view{padding:0!important;margin:0!important;max-width:none!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -603,7 +620,8 @@ function render(){renderTabs();if(S.tab==="teams"){showTeams();return;}var d=D()
   if(((S.tab==="posn"&&S.posv)||(S.tab==="print"&&S.pk==="gameday"))&&dfNeedsLoad()){dfLoad();return;}
   if((S.tab==="match"||S.tab==="depth")&&grdNeedsLoad()){$("view").innerHTML='<div class="empty">Loading…</div>';grdLoad(render);return;}
   if((S.tab==="match"||S.tab==="depth"||S.tab==="game")&&usNeedsLoad()){$("view").innerHTML='<div class="empty">Loading our team…</div>';var uk=usGet()+"_"+S.season;loadTeam(usGet(),S.season,function(x){if(!x)USFAIL[uk]=1;render();});return;}
-  var v={brief:vBrief,card:vCard,print:vPrint,key:vKey,overview:vOverview,hitters:vHitters,run:vRun,bunt:vBunt,pit:vPit,use:vUse,roster:vRoster,game:vGame,posn:vPosn,bench:vBench,match:vMatch,depth:vDepth,conf:vConf,huse:vHuse,coach:vCoach}[S.tab]||vBrief;$("view").innerHTML=subNav()+(S.tab==="print"||S.tab==="game"||S.tab==="depth"?"":head(d))+v(d);foldCards();evenCols();colorCards();bind();[].forEach.call(document.querySelectorAll("[data-pkv]"),function(b){b.onclick=function(){pkvSet(b.getAttribute("data-pos"),b.getAttribute("data-pkv"));render();};});[].forEach.call(document.querySelectorAll("[data-pv]"),function(b){b.onclick=function(){S.posv=b.getAttribute("data-pv");render();};});if(S.tab==="print")[].forEach.call(document.querySelectorAll("[data-pk]"),function(b){b.onclick=function(){S.pk=b.getAttribute("data-pk");render();window.scrollTo(0,0);};});if(S.tab==="match"||S.tab==="depth"){matchBind();grdBind();}if(S.tab==="conf")cfBind();if(S.tab==="huse")huBind();}
+  var v={brief:vBrief,card:vCard,print:vPrint,key:vKey,overview:vOverview,hitters:vHitters,run:vRun,bunt:vBunt,pit:vPit,use:vUse,roster:vRoster,game:vGame,posn:vPosn,bench:vBench,match:vMatch,depth:vDepth,conf:vConf,huse:vHuse,coach:vCoach}[S.tab]||vBrief;$("view").innerHTML=subNav()+(S.tab==="print"||S.tab==="game"||S.tab==="depth"?"":head(d))+v(d);foldCards();evenCols();colorCards();bind();[].forEach.call(document.querySelectorAll("[data-pkv]"),function(b){b.onclick=function(){pkvSet(b.getAttribute("data-pos"),b.getAttribute("data-pkv"));render();};});[].forEach.call(document.querySelectorAll("[data-pv]"),function(b){b.onclick=function(){S.posv=b.getAttribute("data-pv");render();};});if(S.tab==="print"){[].forEach.call(document.querySelectorAll("[data-pkp]"),function(b){b.onclick=function(){S.pk=b.getAttribute("data-pkp");S.prGo=true;render();};});
+    if(S.prGo&&document.querySelector(".pr")){S.prGo=false;setTimeout(function(){window.print();},250);}}if(S.tab==="match"||S.tab==="depth"){matchBind();grdBind();}if(S.tab==="conf")cfBind();if(S.tab==="huse")huBind();}
 function head(d){var s=d.sum;return '<div style="margin-bottom:14px"><h2>'+esc(d.name)+' <span class="sub">'+esc(d.conf||"")+" · "+d.season+'</span></h2><div class="sub">'+s.w+"-"+s.l+(s.t?"-"+s.t:"")+" in "+s.g+" games with play-by-play · "+(s.rs/s.g).toFixed(1)+" runs scored / "+(s.ra/s.g).toFixed(1)+" allowed per game"+(s.rt?" · rated "+ord(s.rt.rank)+" of "+s.rt.of+" in D3 · schedule "+ord(s.rt.sosRank)+" toughest":"")+"</div></div>";}
 
 /* ---------- league ranks ---------- */
@@ -2854,10 +2872,12 @@ function vCard(d){
 }
 var PR=false,QUICK=false;
 function fmtDate(iso){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p=(iso||"").split("-");return p.length===3?m[+p[1]-1]+" "+(+p[2])+", "+p[0]:"";}
-var PKS=[["meeting","Team meeting","Two packets, each starting on its own page: one for the pitchers and catchers (their hitters, running and bunting) and one for the position players (their pitchers, their defense, where to play their hitters)."],
-  ["gameday","Game day package","Sheets to print and hang in the dugout: the positioning card, their hitters and their pitchers on one page each, spray charts, running and bunting, and the bench."],
-  ["quick","Quick brief","The summary only: the three keys, what they do well, where to attack them."],
-  ["full","Full scouting report","Everything, in order, for the coaching staff."]];
+var PKS=[["meeting","Team meeting","Two packets, each starting on its own page, so you can hand one to each group.",
+    ["Pitchers and catchers: what their offense does, their hitters one by one, their running and bunting, their bench","Position players: what their pitchers and defense do, their pitchers one by one, who pitches when, where to play their hitters"]],
+  ["gameday","Game day package","Sheets to print and hang in the dugout, plus the cards players carry.",
+    ["Team positioning card and a card for each defender","Pocket cards, in icons and in words","Their hitters and their pitchers, one sheet each","Spray charts, running and bunting, and the bench"]],
+  ["quick","Quick brief","One page with the summary only.",["The three keys","What they do well","Where to attack them"]],
+  ["full","Full scouting report","Everything, in order, for the coaching staff.",["Briefing and scorecard","By phase of the game","Pitchers, catchers, defense and pitcher usage","Hitters, positioning and the bench"]]];
 function prApproach(l){if(!l||l.pa<40)return "Little to go on";if(l.bb>=.13)return "Make him throw strikes";if(l.k<=.12)return "Put it in play, he does not miss bats";if(l.k>=.25&&l.bb<=.07)return "Tough at-bat: be ready early, shorten up with two strikes";if(l.k>=.25)return "Strikeout stuff: shorten up with two strikes";if(l.bb<=.05)return "Throws strikes: be ready to hit early";return "No big edge either way";}
 function prHitTable(d){var lu=gdLikely(d),inl={},rest=[];lu.forEach(function(i){if(i!=null)inl[i]=1;});
   d.players.forEach(function(p,i){if(!inl[i]&&p.s&&p.s[0][0]>=20)rest.push(i);});rest.sort(function(x,y){return d.players[y].s[0][0]-d.players[x].s[0][0];});
@@ -2887,28 +2907,49 @@ function prUse(d){var U=usage(d);if(!U.rows.length)return '<div class="card"><di
   return '<div class="card"><h3>How they use the staff</h3>'+insList(usageInsights(d))+"</div>"+useRecentCard(d,U).replace('<div class="card">','<div class="card keep">')+'<div class="card keep"><h3>Roles and workload</h3>'+useTable(d,U)+"</div>";}
 function ktGroupOnly(d,gi){var all=allItems(d),g=KT_GROUPS[gi];return '<div class="ktstack">'+g[1].map(function(sc){var it=all.filter(function(x){return x.sec===sc[0];});
     return '<div class="card"><h3>'+sc[1]+ktPills(ktCount(it))+"</h3>"+(it.length?'<ul class="kt">'+it.map(ktItem).join("")+"</ul>":'<div class="note">Nothing unusual here.</div>')+"</div>";}).join("")+"</div>";}
+function prBind(){var pr=document.querySelector(".pr");if(!pr)return;S.pgo=S.pgo||{};S.pgtab=S.pgtab||{};
+  function tog(box){var shut=box.classList.toggle("shut");S.pgo[box.getAttribute("data-k")]=!shut;}
+  [].forEach.call(pr.querySelectorAll('h2.pgt[role="button"]'),function(h){h.onclick=function(){tog(h.parentNode);};h.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog(h.parentNode);}};});
+  [].forEach.call(pr.querySelectorAll("[data-gt]"),function(b){b.onclick=function(){var g=b.parentNode.parentNode,t=b.getAttribute("data-gt");S.pgtab[g.getAttribute("data-g")]=t;
+    [].forEach.call(g.querySelectorAll("[data-gt]"),function(x){x.classList.toggle("on",x===b);});[].forEach.call(g.querySelectorAll(".pg[data-tab]"),function(x){x.classList.toggle("act",x.getAttribute("data-tab")===t);});};});
+  [].forEach.call(document.querySelectorAll("[data-pgall]"),function(b){b.onclick=function(){var open=b.getAttribute("data-pgall")==="1";
+    [].forEach.call(pr.querySelectorAll(".pg[data-k]:not([data-tab]),.pgg[data-k]"),function(x){x.classList.toggle("shut",!open);S.pgo[x.getAttribute("data-k")]=open;});};});}
 function vPrint(d){var keep=S.kt;S.kt="all";PR=true;var pk=S.pk||"full",P=PKS.filter(function(x){return x[0]===pk;})[0]||PKS[3];
   var s=d.sum,ds=d.games.map(function(g){return g[0];}).filter(Boolean).sort(),tag='<span class="pgteam">'+esc(d.name)+" · "+d.season+" · "+P[1]+"</span>";
   var leg='<div class="legend lgp"><span class="lg k-t">Threat – a strength of theirs to plan around</span><span class="lg k-w">Attack – a weakness to go after</span><span class="lg k-i">Note – a tendency worth knowing</span></div>';
-  function title(what){return '<div class="rtitle"><div class="rt1">'+what+'</div><div class="rt2">'+esc(d.name)+(d.conf?' <span>'+esc(d.conf)+"</span>":"")+" · "+d.season+'</div><div class="rt3">'+s.w+"-"+s.l+(s.t?"-"+s.t:"")+" · "+(s.rs/s.g).toFixed(1)+" runs scored and "+(s.ra/s.g).toFixed(1)+" allowed a game"+(s.rt?" · rated "+ord(s.rt.rank)+" of "+s.rt.of+" in D3":"")+'</div><div class="rt4">Built from play-by-play of '+s.g+" games"+(ds.length?", "+fmtDate(ds[0])+" to "+fmtDate(ds[ds.length-1]):"")+". Generated "+fmtDate(new Date().toISOString().slice(0,10))+".</div>"+leg+"</div>";}
-  var n=0;function pg(t,body,cls,lead){n++;return '<div class="pg'+(cls?" "+cls:"")+'">'+(lead||"")+'<h2 class="pgt">'+n+" · "+t+(lead?"":tag)+"</h2>"+body+"</div>";}
+  function title(what){return '<div class="rtitle">'+(what?'<div class="rt1">'+what+"</div>":"")+'<div class="rt2">'+esc(d.name)+(d.conf?' <span>'+esc(d.conf)+"</span>":"")+" · "+d.season+'</div><div class="rt3">'+s.w+"-"+s.l+(s.t?"-"+s.t:"")+" · "+(s.rs/s.g).toFixed(1)+" runs scored and "+(s.ra/s.g).toFixed(1)+" allowed a game"+'</div><div class="rt4">Built from play-by-play of '+s.g+" games"+(ds.length?", "+fmtDate(ds[0])+" to "+fmtDate(ds[ds.length-1]):"")+". Generated "+fmtDate(new Date().toISOString().slice(0,10))+".</div>"+leg+"</div>";}
+  var n=0,scr=0,defOpen=pk!=="gameday";S.pgo=S.pgo||{};
+  function isOpen(k){var v=S.pgo[pk+"|"+k];return v==null?defOpen:v;}
+  var aud=null;   /* who a team-meeting page is for: {k:"pc"|"pp", t:label, n:page count within that meeting} */
+  function pg(t,body,cls,lead,sub){n++;if(!sub)scr++;if(aud)aud.n++;
+    return '<div class="pg'+(cls?" "+cls:"")+(aud?" aud-"+aud.k:"")+(sub||isOpen(t)?"":" shut")+'" data-k="'+esc(pk+"|"+t)+'"'+(sub?' data-tab="'+sub+'"':"")+">"+(lead||"")+'<h2 class="pgt"'+(sub?"":' tabindex="0" role="button"')+">"
+      +(aud?'<span class="audn">'+aud.n+". "+t+'</span><span class="audw">'+aud.t+"</span>":n+" · "+t+(lead?"":tag))+'</h2><div class="pgb">'+body+"</div></div>";}
+  function audTitle(k,who){return '<div class="mth aud-'+k+'"><div class="mt1">'+who+'</div><div class="mt2">'+esc(d.name)+", "+d.season+" · "+s.w+"-"+s.l+(s.t?"-"+s.t:"")+'</div><div class="mtk"><span><i style="background:#b3261e"></i>Threat: a strength to plan around</span><span><i style="background:#1c5d99"></i>Attack: a weakness to go after</span><span><i style="background:#8d99a4"></i>Note: a tendency worth knowing</span></div></div>';}
+  /* several printed pages that share one section on screen, with a tab for each */
+  function grp(t,id,tabs,pages){scr++;S.pgtab=S.pgtab||{};var cur=S.pgtab[id];if(!tabs.some(function(x){return x[0]===cur;}))cur=tabs[0][0];
+    return '<div class="pgg'+(isOpen(t)?"":" shut")+'" data-k="'+esc(pk+"|"+t)+'" data-g="'+id+'" data-cur="'+cur+'"><h2 class="pgt pggh" tabindex="0" role="button">'+t+'</h2><div class="pggt">'+tabs.map(function(x){return '<button class="pkb'+(x[0]===cur?" on":"")+'" data-gt="'+x[0]+'">'+x[1]+"</button>";}).join("")+"</div>"
+      +pages.replace(/(<div class="pg[^"]*)(" data-k="[^"]*" data-tab=")([^"]*)"/g,function(m,a,b,c){return a+(c===cur?" act":"")+b+c+'"';})+"</div>";}
   function part(a,b,c){return '<div class="prsec"><div class="ps1">'+a+'</div><div class="ps2">'+b+'</div><div class="ps3">'+c+"</div></div>";}
   var hasBench=benchData(d)&&benchData(d).n,h;
   if(pk==="quick"){QUICK=true;h=pg("The short version",vBrief(d),"",title("Quick brief"));QUICK=false;}
   else if(pk==="meeting"){
-    h=pg("What their offense does",ktGroupOnly(d,1)+ttoCard(d).replace('<div class="card','<div class="card keep'),"",title("Team meeting")+part("Meeting 1","Pitchers and catchers","Their hitters one by one, how they score, when they run and when they bunt."))
+    aud={k:"pc",t:"Pitchers and catchers",n:0};
+    h=pg("What their offense does",ktGroupOnly(d,1)+ttoCard(d).replace('<div class="card','<div class="card keep'),"",audTitle("pc","Pitchers and catchers"))
       +pg("Their hitters, one by one",prHitTable(d),"wide")
       +pg("Their running and bunting",prRunBunt(d))
       +(hasBench?pg("Off their bench",vBench(d)):"");
-    h+=pg("What their pitchers and defense do",ktGroupOnly(d,2),"",title("Team meeting")+part("Meeting 2","Position players","Their pitchers one by one, who comes out of the bullpen, where they are weak in the field, and where to play their hitters."))
+    aud={k:"pp",t:"Position players",n:0};
+    h+=pg("What their pitchers and defense do",ktGroupOnly(d,2),"",audTitle("pp","Position players"))
       +pg("Their pitchers, one by one",prPitTable(d)+runOnCard(d),"wide")
       +pg("Who pitches when",prUse(d))
-      +pg("Where to play their hitters",vPosn(d));}
+      +pg("Where to play their hitters",vPosn(d));
+    aud=null;}
   else if(pk==="gameday"){
     h=pg("Positioning card",vPosn(d),"dugout",title("Game day package"))
-      +DFP.map(function(x){return pg(x[1]+" card",dfCard(d,x[0]),"dugout");}).join("")
-      +pg("Pocket cards with icons – infield",dfPockets(d,0,4,""),"dugout")+pg("Pocket cards with icons – outfield",dfPockets(d,4,7,""),"dugout")
-      +pg("Pocket cards with words – infield",dfPockets(d,0,4,"W"),"dugout")+pg("Pocket cards with words – outfield",dfPockets(d,4,7,"W"),"dugout")
+      +grp("Defender cards","def",DFP.map(function(x){return[x[0],x[0]];}),DFP.map(function(x){return pg(x[1]+" card",dfCard(d,x[0]),"dugout","",x[0]);}).join(""))
+      +grp("Pocket cards","pkt",[["i","Icons"],["w","Words"]],
+        pg("Pocket cards with icons – infield",dfPockets(d,0,4,""),"dugout","","i")+pg("Pocket cards with icons – outfield",dfPockets(d,4,7,""),"dugout","","i")
+        +pg("Pocket cards with words – infield",dfPockets(d,0,4,"W"),"dugout","","w")+pg("Pocket cards with words – outfield",dfPockets(d,4,7,"W"),"dugout","","w"))
       +pg("Their hitters",prHitTable(d),"wide dugout")
       +pg("Their pitchers",prPitTable(d)+runOnCard(d),"wide dugout")
       +pg("Spray charts by pitcher hand",prSprays(d),"wide dugout")
@@ -2917,7 +2958,9 @@ function vPrint(d){var keep=S.kt;S.kt="all";PR=true;var pk=S.pk||"full",P=PKS.fi
   else h=pg("Briefing",vBrief(d),"",title("Advance scouting report"))+pg("Scorecard",vCard(d))+pg("By phase of the game",vKey(d))+pg("Pitchers, catchers and defense",vPit(d))+pg("Pitcher usage",vUse(d))+pg("Hitters and run production",vOverview(d))+pg("Positioning card",vPosn(d))+(hasBench?pg("Off the bench",vBench(d)):"");
   document.title=P[1]+" - "+d.name+" "+d.season;
   S.kt=keep;PR=false;
-  return '<div class="tools pkbar"><div class="pkset">'+PKS.map(function(x){return '<button class="pkb'+(x[0]===pk?" on":"")+'" data-pk="'+x[0]+'" aria-pressed="'+(x[0]===pk)+'">'+x[1]+"</button>";}).join("")+'</div><div class="pkdesc">'+P[2]+'</div><div><button class="btn" onclick="window.print()">Print or save as PDF</button> <span class="note">'+n+" section"+(n>1?"s":"")+". In the print dialog choose Letter paper; sheets marked landscape turn themselves.</span></div></div><div class=\"pr\">"+h+"</div>";}
+  return '<div class="card np"><h3>Printable reports</h3><div class="note">Pick a report and it opens your print dialog, where you can print it or choose "Save as PDF". Use Letter paper at 100% scale; the landscape sheets turn themselves.</div></div>'
+    +'<div class="grid g2 pkgrid np">'+PKS.map(function(x){return '<div class="card pkcard"><h3>'+x[1]+'</h3><p>'+x[2]+'</p><ul>'+x[3].map(function(t){return "<li>"+t+"</li>";}).join("")+'</ul><button class="btn" data-pkp="'+x[0]+'">Print or save as PDF</button></div>';}).join("")+"</div>"
+    +'<div class="pr">'+h+"</div>";}
 
 /* ---------- overview ---------- */
 function vOverview(d){
