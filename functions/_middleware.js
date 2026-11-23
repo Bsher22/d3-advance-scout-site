@@ -48,7 +48,7 @@ const getUser = async (env, u) => { const t = await env.SCOUT_USERS.get("user:" 
 
 function page(title, inner, status = 200) {
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · D3 Advance Scout</title><meta name="robots" content="noindex">
+<title>${esc(title)} · Dugout</title><meta name="robots" content="noindex">
 <style>body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f5f7;color:#14202b}
 .top{background:#12263a;color:#fff;padding:14px 20px;font-weight:700}
 .box{max-width:380px;margin:9vh auto 0;background:#fff;border:1px solid #dde3e8;border-radius:10px;padding:24px}
@@ -58,7 +58,7 @@ button{margin-top:18px;width:100%;font:inherit;font-weight:700;padding:11px;bord
 .err{background:#fbeeea;color:#8f2416;border-radius:6px;padding:9px 11px;font-size:14px;margin-bottom:6px}
 .ok{background:#e8f1fa;color:#17466f;border-radius:6px;padding:9px 11px;font-size:14px;margin-bottom:6px}
 p.s{font-size:13px;color:#5d6b78;margin:14px 0 0}a{color:#1c5d99}</style></head>
-<body><div class="top">D3 Advance Scout</div><div class="box">${inner}</div></body></html>`,
+<body><div class="top">Dugout</div><div class="box">${inner}</div></body></html>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 const loginPage = (next, msg, status) => page("Sign in", `<h1>Sign in</h1>${msg ? `<div class="err" role="alert">${esc(msg)}</div>` : ""}
@@ -177,6 +177,34 @@ export async function onRequest(context) {
     const out = { players, updated: new Date().toISOString(), by: session.u };
     await env.SCOUT_USERS.put("grades:" + team, JSON.stringify(out));
     return json(out);
+  }
+
+  // Dugout Development: one record per team (roles, sports performance, batted ball, pitching, game notes, practice plans),
+  // shared by everyone signed in for that team:  dev:<team> -> {data:{...}, updated, by}
+  if (path === "/api/dev") {
+    const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+    const okTeam = (t) => /^[a-z0-9][a-z0-9._-]{0,79}$/.test(t) && ((user.role || "coach") === "admin" || user.team === t);
+    if (request.method === "GET") {
+      const team = String(url.searchParams.get("team") || "");
+      if (!okTeam(team)) return json({ error: "Not your team." }, 403);
+      const t = await env.SCOUT_USERS.get("dev:" + team);
+      return json(t ? JSON.parse(t) : { data: null });
+    }
+    if (request.method !== "POST") return json({ error: "GET or POST only." }, 405);
+    const raw = await request.text();
+    if (raw.length > 4000000) return json({ error: "Too large." }, 413);
+    let body;
+    try { body = JSON.parse(raw); } catch (e) { return json({ error: "Bad request." }, 400); }
+    const team = String(body.team || "");
+    if (!okTeam(team)) return json({ error: "Not your team." }, 403);
+    const d = body.data;
+    if (!d || typeof d !== "object" || Array.isArray(d)) return json({ error: "Bad request." }, 400);
+    const data = { v: 1, sample: !!d.sample };
+    for (const k of ["roles", "hide", "perf", "bb", "pit"]) data[k] = d[k] && typeof d[k] === "object" && !Array.isArray(d[k]) ? d[k] : {};
+    for (const k of ["extra", "notes", "plans"]) data[k] = Array.isArray(d[k]) ? d[k] : [];
+    const out = { data, updated: new Date().toISOString(), by: session.u };
+    await env.SCOUT_USERS.put("dev:" + team, JSON.stringify(out));
+    return json({ ok: true, updated: out.updated });
   }
 
   const res = await next();
