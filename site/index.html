@@ -388,11 +388,11 @@ table.devgl{border-collapse:collapse;margin:10px 0 2px;font-size:14.5px}table.de
   body.devmode .devscroll{overflow:visible}body.devmode table.devt{font-size:10.5px}body.devmode table.devt td,body.devmode table.devt th{padding:3px 5px}body.devmode .devsp{height:18px;width:auto}body.devmode .devdet summary{list-style:none}}
 header h1 a{color:inherit;text-decoration:none}
 body.homemode #teamIn,body.homemode #allTeams,body.homemode #seasonSel,body.homemode #built,body.homemode #mode,body.homemode #myTeam,body.homemode #tabs{display:none!important}
-.home{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px;margin:6vh auto 0;padding:0 4px;align-items:stretch}
+.home{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1240px;margin:6vh auto 0;padding:0 4px;align-items:stretch}
 .homec{font:inherit;text-align:left;display:flex;flex-direction:column;gap:10px;padding:34px 30px;min-height:260px;background:#fff;color:var(--navy);border:1px solid #c5ced6;border-top:6px solid var(--navy);border-radius:6px;cursor:pointer}
-.homec:hover{border-color:var(--navy)}.homec:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+a.homec{text-decoration:none}.homec:hover{border-color:var(--navy)}.homec:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .homen{font-size:32px;font-weight:700;line-height:1.1}.homed{font-size:17px;line-height:1.4}.homel{margin-top:auto;font-size:14px;color:#5d6b78;line-height:1.45}
-@media (max-width:700px){.home{grid-template-columns:1fr;margin-top:16px}.homec{min-height:0;padding:24px 20px}.homen{font-size:26px}}
+@media (max-width:900px){.home{grid-template-columns:1fr;margin-top:16px}.homec{min-height:0;padding:24px 20px}.homen{font-size:26px}}
 .devprbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.devall{display:none}
 @media print{body.devmode .devall{display:block}body.devmode .devrep+.devrep{break-before:page}}
 .devna{color:#9aa5af}.devup{color:#1b7a3d;font-weight:700}.devdn{color:#b3261e;font-weight:700}a.devp{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid #b9c3cc}
@@ -666,7 +666,8 @@ function renderTabs(){var dev=!!DEV_TABS[S.tab],m=dev?"dev":"scout",tb=$("tabs")
   var cur=navGroup(S.tab)[0];[].forEach.call($("tabs").children,function(b){b.className=b.getAttribute("data-t")===cur?"on":"";});}
 function showHome(){var us=usGet(),t=us?teamFolder(us):null;
   $("view").innerHTML='<div class="home"><button type="button" class="homec" data-home="scout"><span class="homen">Dugout Scout</span><span class="homed">Know the other team before you play them.</span><span class="homel">Scouting reports, matchups and the game-day call sheet for all '+IDX.teams.length+' teams</span></button>'
-    +'<button type="button" class="homec" data-home="dev"><span class="homen">Dugout Development</span><span class="homed">Know your own players and how they are coming along.</span><span class="homel">Player reports, sports performance, batted ball, pitching, game notes and practice plans'+(t?" for "+esc(t.n):"")+"</span></button></div>";
+    +'<button type="button" class="homec" data-home="dev"><span class="homen">Dugout Development</span><span class="homed">Know your own players and how they are coming along.</span><span class="homel">Player reports, sports performance, batted ball, pitching, game notes and practice plans'+(t?" for "+esc(t.n):"")+"</span></button>"
+    +'<a class="homec" href="/playbook/"><span class="homen">Dugout Playbook</span><span class="homed">Know your job before the ball is hit.</span><span class="homel">Cutoffs, double cuts, bunt coverages, 1st and 3rds, pickoffs, signs and game-speed reads, with a quiz on each</span></a></div>';
   [].forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){if(b.getAttribute("data-home")==="dev"){S.tab=S.lastDev||"dev";setHash();render();}
     else if(S.team&&D()){S.tab=S.lastScout||"brief";setHash();render();}else if(S.team){S.tab=S.lastScout||"brief";pick(S.team,S.season);}else{S.prevTab="brief";S.tab="teams";setHash();renderTabs();showTeams();}window.scrollTo(0,0);};});}
 function render(){renderTabs();if(S.tab==="home"){showHome();return;}
