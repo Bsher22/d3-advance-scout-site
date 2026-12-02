@@ -485,7 +485,7 @@ function thumb(m){
 /* timing model, in feet and seconds. FT converts feet to diagram units (bases are 90 ft apart). */
 const FT=73.54/90,PATH13=Math.hypot(40,40)+73.54;
 const ARMS=[['weak','Weak',78],['avg','Average',83],['strong','Strong',88]],HITS=[['ground','Ground ball'],['line','Line drive']];
-const MODEL={hit:{ground:64,line:76},hitX:55,wall:.8,rel:1.1,relAway:1.5,awayArm:.9,drag:.0011,infMph:79,relay:.8,tag:.15,def:22,read:.4,readX:.2,h2f:4.3/7.3};
+const MODEL={hit:{ground:64,line:76},hitX:55,wall:.8,rel:1.1,relAway:1.5,awayArm:.9,drag:.0011,infMph:79,relay:.8,tag:.15,def:22,read:.4,readX:.2,hold:.3,h2f:4.3/7.3};
 /* a throw released at mph loses speed with distance: average speed = release x (1 - drag x feet) */
 const throwTime=(units,mph)=>{const ft=units/FT;return ft/(mph*1.4667*(1-MODEL.drag*ft))};
 const d2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
@@ -505,11 +505,15 @@ function buildSim(p,t13){
     const s1={a:A,b:B,t0:tField+rel,label:p.xbh?`Throw: ${nm(thr[0][0])} to ${nm(thr[0][1])}`:`Throw through the cutoff man`};s1.t1=s1.t0+(p.xbh?throwTime(dAB,mph):whole*dAB/(dAB+dBC));
     const s2={a:B,b:C,t0:s1.t1+(p.xbh?MODEL.relay:0),label:p.xbh?`Relay: ${nm(thr[1][0])} to ${nm(thr[1][1])}`:s1.label};s2.t1=s2.t0+(p.xbh?throwTime(dBC,MODEL.infMph):whole*dBC/(dAB+dBC));
     const runs=p.run.map(r=>{const x=mkRun(r[0],r[1],1);x.tcum=[0];r[1].forEach((b,i)=>x.tcum.push(x.tcum[i]+(i===0?(r[0]==='H'?t13*MODEL.h2f:t12):b==='r'?(x.cum[i+1]-x.cum[i])/73.54*leg:leg)));x.delay=r[0]==='H'?0:two?0:p.xbh?MODEL.readX:MODEL.read;return x});
-    const key=runs.find(r=>r.from===p.keyFrom),ballArr=s2.t1+MODEL.tag,runArr=key?key.delay+key.tcum[key.tcum.length-1]:null,end=Math.max(ballArr,runArr||0);
+    const key=runs.find(r=>r.from===p.keyFrom),ballArr=s2.t1+MODEL.tag,runArr=key?key.delay+key.tcum[key.tcum.length-1]:null;
+    /* a runner who would be out by more than MODEL.hold does not go: he stops at the base before, unless the drill is showing what happens if he is sent */
+    const held=!!key&&!p.forceGo&&ballArr-runArr<-MODEL.hold,holdAt=p.target==='home'?'third':'second';
+    if(held){key.pts=key.pts.slice(0,-1);key.tcum=key.tcum.slice(0,-1);key.cum=key.cum.slice(0,-1);key.home=false}
+    const end=Math.max(ballArr,held?key.delay+key.tcum[key.tcum.length-1]:runArr||0);
     return {pos,runs,key,segs:[s1,s2],hit:{t1:tField,to:p.ball},tField,end,dur:end+.8,
       arrive:k=>p.of.includes(k)?tField:Math.min(tField+rel,Math.max(1.2,d2(STD[k],pos[k])/MODEL.def)),
       steps:[['Hit',0],['Fielded',tField],['Release',s1.t0],[p.xbh?'Relay':'At the cut',s1.t1],['Play',end]],
-      result:{runArr,ballArr,margin:key?ballArr-runArr:null,base:p.target}};
+      result:{runArr,ballArr,margin:key?ballArr-runArr:null,base:p.target,held,holdAt}};
   }
   const dur=6,tf=(p.ball?(p.tf||.4):.3)*dur,seg=n?(dur-tf-.3)/n:0,runs0=(p.run||[]).map(r=>mkRun(r[0],r[1],1)),sp=Math.max(1,...runs0.map(r=>r.L))/dur;
   runs0.forEach(r=>{r.speed=sp;r.tcum=r.cum.map(c=>c/sp)});
@@ -539,7 +543,7 @@ function setupAnim(p,t13,auto){
       return[b,label]};
     let[b,label]=bl(t);const b0=bl(Math.max(0,t-.14))[0];
     if(b&&b0){trail.setAttribute('x1',b0[0]);trail.setAttribute('y1',b0[1]);trail.setAttribute('x2',b[0]);trail.setAttribute('y2',b[1]);trail.style.opacity=Math.hypot(b[0]-b0[0],b[1]-b0[1])>3?.55:0}
-    if(sim.result&&sim.result.margin!==null&&t>=sim.end)label=verdict(sim.result)+' at '+sim.result.base;
+    if(sim.result&&sim.result.margin!==null&&t>=sim.end)label=sim.result.held?'Runner holds at '+sim.result.holdAt:verdict(sim.result)+' at '+sim.result.base;
     lines.forEach((ln,i)=>{const x=S[i],u=t<x.t0?0:Math.min(1,(t-x.t0)/(x.t1-x.t0)),c=lerp(x.a,x.b,u*.9);ln.setAttribute('x1',x.a[0]);ln.setAttribute('y1',x.a[1]);ln.setAttribute('x2',c[0]);ln.setAttribute('y2',c[1]);ln.style.opacity=u>.12?1:0});
     if(b){ball.setAttribute('cx',b[0]);ball.setAttribute('cy',b[1])}
     if($('scrub'))$('scrub').value=Math.round(t/sim.dur*1000);if($('phase'))$('phase').textContent=label;if($('clock'))$('clock').textContent=t.toFixed(1)+' s';
@@ -646,7 +650,7 @@ function lesson(m){
      <div class="stack" style="gap:6px"><div class="lab">Runners on</div><div class="pick p4" role="group" aria-label="Runners on">${btns('bs',ui.bs,BASE_STATES)}</div></div>
      <div class="stack" style="gap:6px"><div class="lab">Outfielder’s momentum</div><div class="pick p2" role="group" aria-label="Outfielder’s momentum">${btns('mom',ui.mom,[['in','Into the throw'],['away','Away from the play']])}</div></div>`
      :`<div class="chips" role="group" aria-label="Choose a play">${btns('play',ui.play,m.plays.map((x,i)=>[i,x.name]),'chip')}</div>`;
-    const sitUI=sim?`<div class="sit"><div>${esc(p.name)}</div><div class="tgt">Throw goes to ${p.target}.</div><div class="small muted" style="font-weight:400">${esc(p.note)} ${esc(p.mnote)}</div></div>`:`<div class="sit"><div>${esc(p.name)}</div></div>`;
+    const sitUI=sim?`<div class="sit"><div>${esc(p.name)}</div><div class="tgt">Throw goes to ${p.target}.</div><div class="small muted" style="font-weight:400">${r.held?`${esc(p.note.split('Play ')[0])}The lead runner holds at ${r.holdAt}, because the ball beats him by ${(-r.margin).toFixed(1)} s. The throw still goes to ${p.target} to keep him there.`:esc(p.note)} ${esc(p.mnote)}</div></div>`:`<div class="sit"><div>${esc(p.name)}</div></div>`;
     const physUI=sim?`<details class="more"${ui.more?' open':''}><summary>Runner speed, arm, outs</summary><div class="stack">
      <div class="stack" style="gap:6px"><div class="lab">Runner</div><div class="pick p3c" role="group" aria-label="Runner speed group">${GROUPS.map(g=>`<button class="pk" data-act="grp" data-v="${g[0]}" aria-pressed="${ui.runner===g[0]}">${g[1]} · ${g[3].toFixed(1)}</button>`).join('')}</div>
      <label class="lab" for="t13">1st to 2nd in ${ui.t12.toFixed(2)} s · 1st to 3rd, or 2nd to home, in <span id="t13v">${ui.t13.toFixed(2)}</span> s</label><input type="range" id="t13" min="6.6" max="8.2" step="0.01" value="${ui.t13}"></div>
@@ -656,6 +660,7 @@ function lesson(m){
      <div class="stack" style="gap:6px"><div class="lab">Outs</div><div class="pick p2" role="group" aria-label="Outs">${btns('outs',ui.outs,[[1,'Fewer than two: runners read it'],[2,'Two outs: running on contact']])}</div></div>
      <p class="small muted">Timing used: a ground-ball single reaches the outfielder at 64 ft/s (3.9 s to 250 feet) and a line-drive single at 76 ft/s (3.3 s). A ball in the gap or corner travels 55 ft/s, plus 0.8 s to dig it out at the wall. Release takes 1.1 s, or 1.5 moving away. A throw slows with distance: at 83 mph it averages about 88 ft/s over 250 feet. Moving away costs 10% of arm speed. A relay costs 0.8 s and is thrown at 79 mph. Runner groups come from your measured times. With fewer than two outs runners read the ball for 0.4 s on a single and 0.2 s on a sure double. The tag takes 0.15 s.</p></div></details>`:'';
     const resUI=r?(r.margin===null?`<div class="board sb two"><div><span>Ball back to ${r.base}</span><b>${r.ballArr.toFixed(1)}<small>s</small></b></div><div class="call"><span>Batter</span><b>Holds</b></div></div>`
+     :r.held?`<div class="board sb"><div><span>Runner, if he goes</span><b>${r.runArr.toFixed(1)}<small>s</small></b></div><div><span>Ball and tag</span><b>${r.ballArr.toFixed(1)}<small>s</small></b></div><div class="call"><span>Out by ${(-r.margin).toFixed(1)} s if he goes</span><b>Holds</b></div></div>`
      :`<div class="board sb"><div><span>Runner</span><b>${r.runArr.toFixed(1)}<small>s</small></b></div><div><span>Ball and tag</span><b>${r.ballArr.toFixed(1)}<small>s</small></b></div><div class="call"><span>${Math.abs(r.margin)<.1?'Too close':'By '+Math.abs(r.margin).toFixed(1)+' s'}</span><b>${Math.abs(r.margin)<.1?'Bang-bang':r.margin>0?'Safe':'Out'}</b></div></div>`):'';
     body=`<section class="card stack" id="plays"><h2><span class="step">${n}</span>${m.matrix?'Every ball, every base state':'The plays'}</h2><div class="playgrid">
      <div class="pa">${picker}${sitUI}</div>
@@ -680,7 +685,7 @@ let drill=null;
 const rnd=n=>Math.floor(Math.random()*n),pick1=a=>a[rnd(a.length)],ord=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
 function mkCoach(d){
   const kinds=[['the runner from second','home',['lf','cf','rf'],['2','12','23']],['the runner from first','third',['lf','cf','rf'],['1','13']],['the runner from first','home',['lfl','lcf','rcf','rfl'],['1']],['the batter','third',['lfl','lcf','rcf','rfl'],['','2']]];
-  let k,p,sim;for(let i=0;i<40;i++){k=pick1(kinds);p=cutScenario(pick1(k[2]),pick1(k[3]),pick1(['in','away']));p.outs=d.outs;p.mph=d.mph;p.hit=d.hit;p.t12=d.t12;sim=buildSim(p,d.t13);if(Math.abs(sim.result.margin)<1)break}
+  let k,p,sim;for(let i=0;i<40;i++){k=pick1(kinds);p=cutScenario(pick1(k[2]),pick1(k[3]),pick1(['in','away']));p.outs=d.outs;p.mph=d.mph;p.hit=d.hit;p.t12=d.t12;p.forceGo=true;sim=buildSim(p,d.t13);if(Math.abs(sim.result.margin)<1)break}
   const m=sim.result.margin,of=FN[p.of[0]],late=d.inn>=7;let need=.3,ctx='';
   if(late&&d.diff<=-3&&d.outs<2){need=.5;ctx='Down three or more late, you need baserunners more than one run, so he only goes if it is not close.'}
   let ans,why;
@@ -697,7 +702,7 @@ function mkCoach(d){
 }
 function mkOF(d){
   const kinds=[['H',['2','12']],['3',['1']]];let k,p,sim;
-  for(let i=0;i<40;i++){k=pick1(kinds);p=cutScenario(pick1(['lf','cf','rf']),pick1(k[1]),pick1(['in','away']));p.outs=d.outs;p.mph=d.mph;p.hit=d.hit;p.t12=d.t12;sim=buildSim(p,d.t13);if(Math.abs(sim.result.margin)<1.1)break}
+  for(let i=0;i<40;i++){k=pick1(kinds);p=cutScenario(pick1(['lf','cf','rf']),pick1(k[1]),pick1(['in','away']));p.outs=d.outs;p.mph=d.mph;p.hit=d.hit;p.t12=d.t12;p.forceGo=true;sim=buildSim(p,d.t13);if(Math.abs(sim.result.margin)<1.1)break}
   const m=sim.result.margin,late=d.inn>=7,home=k[0]==='H',lead=home?'home':'third';let thr=.3,ctx='';
   if(late&&d.diff>=3){thr=-.3;ctx='Up three or more late, that runner does not hurt you. '}
   else if(home&&late&&(d.diff===0||d.diff===1)){thr=.6;ctx='Late, and that run ties it or beats you, so take the shot even if it is a long one. '}
@@ -707,7 +712,7 @@ function mkOF(d){
     why:go?(thr>.3&&m>=.3?ctx+`Throw ${lead}, through the cutoff man.`:`There is a play at ${lead}. Throw there, through the cutoff man.`):(thr<0&&m<.3?ctx+'Throw to second, keep the batter at first and keep the double play in order.':`There is no play at ${lead}. Throw to second, keep the batter at first and keep the double play in order.`),freeze:sim.tField});
 }
 function mkCatcher(d){
-  let p,sim;for(let i=0;i<40;i++){p=cutScenario(pick1(['lf','cf','rf']),pick1(['2','12']),pick1(['in','away']));p.outs=d.outs;p.mph=d.mph;p.hit=d.hit;p.t12=d.t12;sim=buildSim(p,d.t13);if(Math.abs(sim.result.margin)<1.2)break}
+  let p,sim;for(let i=0;i<40;i++){p=cutScenario(pick1(['lf','cf','rf']),pick1(['2','12']),pick1(['in','away']));p.outs=d.outs;p.mph=d.mph;p.hit=d.hit;p.t12=d.t12;p.forceGo=true;sim=buildSim(p,d.t13);if(Math.abs(sim.result.margin)<1.2)break}
   const m=sim.result.margin,late=d.inn>=7,off=Math.random()<.35,S=sim.segs;let thr=.5,ctx='';
   if(late&&d.diff>=3){thr=.2;ctx='Up three or more late, the trail runner matters more than this run. '}
   if(off){const dx=S[0].b[0]-S[0].a[0],dy=S[0].b[1]-S[0].a[1],L=Math.hypot(dx,dy),q=[S[0].b[0]-dy/L*18,S[0].b[1]+dx/L*18];S[0].b=q;S[1].a=q}
