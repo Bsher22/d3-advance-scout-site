@@ -274,12 +274,11 @@ table{border-collapse:collapse;width:100%}
 .tile:first-child{border-left:0}
 .tile b{display:block;font-family:var(--display);font-weight:700;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--lamp)}
 .tile span{font-size:.82rem;color:var(--chalk-dim)}
+header{background:#12263a;color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}header h1{font-size:17px;margin:0 10px 0 0;letter-spacing:.2px;white-space:nowrap}header h1 a{color:inherit;text-decoration:none}.mode{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:8px;overflow:hidden;flex:0 0 auto}.mode a{font:inherit;font-weight:600;font-size:14px;padding:7px 12px;color:#c9d3dc;text-decoration:none;display:inline-block}.mode a.on{background:#fff;color:#12263a}
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in">
-  <div class="brand">Dugout Playbook<small>RIT BASEBALL · PROTOTYPE</small></div>
-</div></header>
+<header><h1><a href="/#tab=home" id="brand">Dugout</a></h1><nav class="mode" aria-label="Section"><a href="/">Scout</a><a href="/#tab=dev">Development</a><a href="/playbook/" class="on" aria-current="page">Playbook</a><a href="/#tab=dplans">Practice plans</a></nav></header>
 <div class="note"><div>Prototype. Plays are standard college versions drafted for you to correct.</div></div>
 <main id="app"></main>
 

@@ -497,7 +497,7 @@ a{color:inherit!important;text-decoration:none}.plr{padding:1.5px 0;gap:8px}.pln
 <body>
 <header>
   <h1><a href="#tab=home" id="brand">Dugout</a></h1>
-  <div id="mode" class="mode" role="group" aria-label="Section"><button type="button" data-m="scout">Scout</button><button type="button" data-m="dev">Development</button></div>
+  <div id="mode" class="mode" role="group" aria-label="Section"><button type="button" data-m="scout">Scout</button><button type="button" data-m="dev">Development</button><button type="button" data-m="play">Playbook</button><button type="button" data-m="prac">Practice plans</button></div>
   <input id="teamIn" list="teamList" placeholder="Search opponent…" autocomplete="off">
   <datalist id="teamList"></datalist>
   <button id="allTeams" type="button">All teams</button>
@@ -630,7 +630,9 @@ function init(){
   $("built").textContent=IDX.teams.length+" teams · data built "+IDX.built;
   $("tabs").onclick=function(e){var t=e.target.getAttribute("data-t");if(t&&(S.team||DEV_TABS[t])){S.tab=t;setHash();render();}};
   $("mode").onclick=function(e){var m=e.target.getAttribute("data-m");if(!m)return;
-    if(m==="dev"){if(DEV_TABS[S.tab])return;S.tab=S.lastDev||"dev";setHash();render();}
+    if(m==="play"){location.href="/playbook/";return;}
+    if(m==="prac"){S.tab="dplans";setHash();render();window.scrollTo(0,0);return;}
+    if(m==="dev"){if(DEV_TABS[S.tab]&&S.tab!=="dplans")return;S.tab=S.lastDev||"dev";setHash();render();}
     else{if(!DEV_TABS[S.tab])return;if(S.team&&D()){S.tab=S.lastScout||"brief";setHash();render();}else if(S.team){S.tab=S.lastScout||"brief";pick(S.team,S.season);}else{S.prevTab="brief";S.tab="teams";renderTabs();showTeams();}}
     window.scrollTo(0,0);};
   $("teamIn").onchange=function(){var t=teamByName(this.value);if(t){if(S.tab==="teams")S.tab=S.prevTab&&S.prevTab!=="teams"?S.prevTab:"brief";pick(t.f,null);}};
@@ -670,7 +672,7 @@ function showHome(){var us=usGet(),t=us?teamFolder(us):null;
   $("view").innerHTML='<div class="home"><button type="button" class="homec" data-home="scout"><span class="homen">Dugout Scout</span><span class="homed">Know the other team before you play them.</span><span class="homel">Scouting reports, matchups and the game-day call sheet for all '+IDX.teams.length+' teams</span></button>'
     +'<button type="button" class="homec" data-home="dev"><span class="homen">Dugout Development</span><span class="homed">Know your own players and how they are coming along.</span><span class="homel">Player reports, sports performance, batted ball, pitching, game notes'+(t?" for "+esc(t.n):"")+"</span></button>"
     +'<a class="homec" href="/playbook/"><span class="homen">Dugout Playbook</span><span class="homed">Know your job before the ball is hit.</span><span class="homel">Cutoffs, double cuts, bunt coverages, 1st and 3rds, pickoffs, signs and game-speed reads, with a quiz on each</span></a>'
-    +'<button type="button" class="homec" data-home="prac"><span class="homen">Practice Plans</span><span class="homed">Build each practice block by block.</span><span class="homel">Practice plans, drills and who works on what</span></button></div>';
+    +'<button type="button" class="homec" data-home="prac"><span class="homen">Practice plans</span><span class="homed">Build each practice block by block.</span><span class="homel">Practice plans, drills and who works on what</span></button></div>';
   [].forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){if(b.getAttribute("data-home")==="dev"){S.tab=S.lastDev||"dev";setHash();render();}
     else if(b.getAttribute("data-home")==="prac"){S.tab="dplans";setHash();render();}
     else if(S.team&&D()){S.tab=S.lastScout||"brief";setHash();render();}else if(S.team){S.tab=S.lastScout||"brief";pick(S.team,S.season);}else{S.prevTab="brief";S.tab="teams";setHash();renderTabs();showTeams();}window.scrollTo(0,0);};});}
