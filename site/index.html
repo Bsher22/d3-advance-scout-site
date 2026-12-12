@@ -390,17 +390,18 @@ header h1 a{color:inherit;text-decoration:none}
 body.homemode #teamIn,body.homemode #allTeams,body.homemode #seasonSel,body.homemode #built,body.homemode #mode,body.homemode #myTeam,body.homemode #tabs{display:none!important}
 .home{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:980px;margin:6vh auto 0;padding:0 4px;align-items:stretch}
 .homec{font:inherit;text-align:left;display:flex;flex-direction:column;gap:10px;padding:34px 30px;min-height:260px;background:#fff;color:var(--navy);border:1px solid #c5ced6;border-top:6px solid var(--navy);border-radius:6px;cursor:pointer}
-a.homec{text-decoration:none}.homec:hover{border-color:var(--navy)}.homec:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.homec:hover{border-color:var(--navy)}.homec:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .homen{font-size:32px;font-weight:700;line-height:1.1}.homed{font-size:17px;line-height:1.4}.homel{margin-top:auto;font-size:14px;color:#5d6b78;line-height:1.45}
-@media (max-width:900px){.home{grid-template-columns:1fr;margin-top:16px}.homec{min-height:0;padding:24px 20px}.homen{font-size:26px}}
+@media (max-width:700px){.home{grid-template-columns:1fr;margin-top:16px}.homec{min-height:0;padding:24px 20px}.homen{font-size:26px}}
 .devprbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.devall{display:none}
 @media print{body.devmode .devall{display:block}body.devmode .devrep+.devrep{break-before:page}}
+.devbar{display:inline-block;width:110px;height:8px;border:1px solid #8d99a4;border-radius:2px;vertical-align:middle;background:#fff}.devbar span{display:block;height:100%;background:#12263a}td.devgbar{white-space:nowrap}
 .devna{color:#9aa5af}.devup{color:#1b7a3d;font-weight:700}.devdn{color:#b3261e;font-weight:700}a.devp{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid #b9c3cc}
-.devsel{font:inherit;padding:3px 6px;border:1px solid #c5ced6;border-radius:5px;background:#fff}.devadd{margin-top:12px;padding-top:10px;border-top:1px solid #e3e8ec;font-size:14px}
+.devsel{font:inherit;padding:3px 6px;border:1px solid #c5ced6;border-radius:5px;background:#fff}.devnew{font-size:11px;color:#5d6b78;border:1px solid #c5ced6;border-radius:3px;padding:0 4px;margin-left:4px}tr.devedit td{background:#f4f7f9;white-space:normal!important;padding:10px}tr.devedit td>div{position:sticky;left:10px;width:min(720px,calc(100vw - 84px));box-sizing:border-box}.devoff{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px}.devfile{cursor:pointer}.devadd{margin-top:12px;padding-top:10px;border-top:1px solid #e3e8ec;font-size:14px}
 .devadd input,.devform input,.devform select,.devgrid input,.devadd select{font:inherit;padding:6px 8px;border:1px solid #c5ced6;border-radius:5px;background:#fff;min-width:0}
 .devhd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.devhd>.btn{margin-left:auto}.devnm{font-size:24px;font-weight:700;line-height:1.15}.devback{margin:0 0 8px}.devh4{margin:14px 0 6px;font-size:14px}
 .devempty{padding:6px 0}.devp1{margin:0 0 10px;font-size:14px;color:#44515d}.devout{margin-top:8px;min-height:1em}
-.devform{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:10px}.devform label,.devgrid label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}
+.devform{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:10px;align-items:flex-end}.devform label,.devgrid label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600}
 .devgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px;margin-bottom:12px}.devfile{font-size:13.5px}
 .mode{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:8px;overflow:hidden;flex:0 0 auto}.mode button{font:inherit;font-weight:600;font-size:14px;padding:7px 12px;border:0;background:transparent;color:#c9d3dc;cursor:pointer}
 .mode button.on{background:#fff;color:var(--navy)}.mode button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
@@ -520,9 +521,9 @@ window.__SC={transfers:function(d){TRF=d;},index:function(d){IDX=d;},load:functi
 var S={player:"",pscope:"",back:"roster",team:null,season:null,tab:"brief",hand:0,res:"all",type:"all",norm:"ring",minPA:20,kt:"all"};
 var TABS=[["game","Gameday"],["brief","1 · Briefing"],["card","2 · Scorecard"],["key","3 · By phase"],["roster","Players"],["hitters","Spray charts"],["run","Running game"],["bunt","Bunting"],["pit","Pitching & defense"],["use","Pitcher usage"],["overview","Team data"],["print","Full report"]];
 /* The top bar has six tabs. Views that belong together share one tab and are switched with the small row under it. */
-var NAV=[["game","Gameday",["game"]],["brief","Report",["brief","key","card","print"]],["match","Matchup",["match","depth"]],["overview","Team",["overview","coach"]],["roster","Hitters",["roster","huse","posn","hitters","bench","conf"]],["pit","Pitchers",["pit","use"]],
+var NAV=[["game","Gameday",["game"]],["brief","Report",["brief","key","card","print"]],["match","Matchup",["match"]],["overview","Team",["overview","coach"]],["roster","Hitters",["roster","huse","posn","hitters","bench","conf"]],["pit","Pitchers",["pit","use"]],
          ["run","Running & bunting",["run","bunt"]]];
-var NAV_D=[["dev","Our players",["dev"]],["dperf","Sports performance",["dperf"]],["dbb","Batted ball",["dbb"]],["dpit","Pitching",["dpit"]],["dnotes","Game notes",["dnotes"]],["dadd","Add data",["dadd"]]];
+var NAV_D=[["dev","Our players",["dev"]],["ddepth","Depth chart",["ddepth"]],["dperf","Sports performance",["dperf"]],["dbb","Batted ball",["dbb"]],["dpit","Pitching",["dpit"]],["dnotes","Game notes",["dnotes"]],["dadd","Add data",["dadd"]]];
 var SUBL={dev:"Our players",dperf:"Sports performance",dbb:"Batted ball",dpit:"Pitching",dadd:"Add data",coach:"Coach intel",huse:"Who plays when",conf:"Conference by position",match:"Us against them",depth:"Our depth chart",roster:"Players",posn:"Positioning card",bench:"Off the bench",hitters:"Spray charts",pit:"Staff & defense",use:"Who pitches when",run:"Running game",bunt:"Bunting",brief:"Quick read",card:"Scorecard",key:"By phase",overview:"Season numbers",print:"Printable report"};
 var NAV_P=[["dplans","Practice plans",["dplans"]]];
 function navGroup(t){t=t==="player"?"roster":t==="dpl"||t==="dall"?"dev":t;var L=NAV.concat(NAV_D,NAV_P);for(var i=0;i<L.length;i++)if(L[i][2].indexOf(t)>=0)return L[i];return NAV[1];}
@@ -572,7 +573,7 @@ try{if(ACCT.on){ACCT.team=localStorage.getItem("d3s_acct_team")||"";ACCT.admin=!
 function whoAmI(){if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null;}).then(function(u){if(!u)return;
     var was=ACCT.team,wasA=ACCT.admin;ACCT.team=u.team||"";ACCT.admin=u.role==="admin";ACCT.known=true;try{localStorage.setItem("d3s_acct_team",ACCT.team);localStorage.setItem("d3s_acct_admin",ACCT.admin?"1":"");}catch(e){}
-    var tm=ACCT.team&&IDX?teamFolder(ACCT.team):null;if((was!==ACCT.team||wasA!==ACCT.admin)&&(S.tab==="match"||S.tab==="depth")&&S.team)render();
+    var tm=ACCT.team&&IDX?teamFolder(ACCT.team):null;if((was!==ACCT.team||wasA!==ACCT.admin)&&((S.tab==="match"&&S.team)||DEV_TABS[S.tab]||S.tab==="home"))render();
     myTeamBtn();var el=$("built");if(el)el.innerHTML=esc(u.name)+(tm?" · "+esc(tm.n):"")+' · <a href="/account" style="color:inherit">Password</a> · <a href="/logout" style="color:inherit">Sign out</a>';}).catch(function(){});}
 var SEC_TAB={coach:"gen",huse:"hit",conf:"hit",pit:"pit",use:"pit",run:"run",bunt:"run",hitters:"hit",roster:"hit",bench:"hit",posn:"def",depth:"us",match:"us",player:"hit",game:"hit"};
 function secOf(txt,tab){var t=txt.toLowerCase();
@@ -673,15 +674,16 @@ function showHome(){var us=usGet(),t=us?teamFolder(us):null;
   [].forEach.call(document.querySelectorAll("[data-home]"),function(b){b.onclick=function(){if(b.getAttribute("data-home")==="dev"){S.tab=S.lastDev||"dev";setHash();render();}
     else if(b.getAttribute("data-home")==="prac"){S.tab="dplans";setHash();render();}
     else if(S.team&&D()){S.tab=S.lastScout||"brief";setHash();render();}else if(S.team){S.tab=S.lastScout||"brief";pick(S.team,S.season);}else{S.prevTab="brief";S.tab="teams";setHash();renderTabs();showTeams();}window.scrollTo(0,0);};});}
-function render(){renderTabs();if(S.tab==="home"){showHome();return;}
+function render(){if(S.tab==="depth")S.tab="ddepth";renderTabs();if(S.tab==="home"){showHome();return;}
   if(DEV_TABS[S.tab]){var uf=usGet();
     if(uf&&devNeedsTeam()){$("view").innerHTML='<div class="empty">Loading our team…</div>';var dk=uf+"_"+devSeason();loadTeam(uf,devSeason(),function(x){if(!x)DEVFAIL[dk]=1;render();});return;}
     if(uf&&(!DEVD.loaded||DEVD.team!==uf)){$("view").innerHTML='<div class="empty">Loading…</div>';devLoad(render);return;}
+    if(uf&&S.tab==="ddepth"&&(!GRD.loaded||GRD.team!==uf)){grdLoad(render);return;}
     if(uf&&S.tab==="dall"&&devTeam()){if(!GRD.loaded||GRD.team!==uf){grdLoad(render);return;}
       var nd=devAllNeeds();if(nd.length){$("view").innerHTML='<div class="empty">Loading seasons for the reports… '+nd.length+" to go</div>";var n0=nd[0];loadTeam(n0.f,n0.y,function(x){if(!x)DEVFAIL[n0.f+"_"+n0.y]=1;render();});return;}}
     if(uf&&S.tab==="dpl"&&S.dplayer){if(!GRD.loaded||GRD.team!==uf){grdLoad(render);return;}
       var need=devCarNeeds(S.dplayer);if(need.length){$("view").innerHTML='<div class="empty">Loading his seasons…</div>';var nx=need[0];loadTeam(nx.f,nx.y,function(x){if(!x)DEVFAIL[nx.f+"_"+nx.y]=1;render();});return;}}
-    $("view").innerHTML=subNav()+vDev();bind();matchBind();devBind();
+    $("view").innerHTML=subNav()+vDev();if(S.tab==="ddepth"){foldCards();evenCols();}bind();matchBind();devBind();if(S.tab==="ddepth")grdBind();devRefresh();
     if(S.tab==="dall"&&S.devGo&&document.querySelector(".devall")){S.devGo=false;document.title="Player reports";setTimeout(function(){window.print();},300);}
     return;}
   if(S.tab==="teams"){showTeams();return;}var d=D();if(!d)return;
@@ -2984,32 +2986,91 @@ function ktGroupOnly(d,gi){var all=allItems(d),g=KT_GROUPS[gi];return '<div clas
    record = {v:1, sample:bool, roles:{key:"H"|"P"|"T"}, extra:[{n,role}], hide:{key:1},
              perf:{key:[{d, t:{testId:value}}]}, bb:{key:[{d,src,n,ev,evMax,ev90,la,hard,sweet,gb,dist}]},
              pit:{key:[{d,src,n,strike,types:{FB:{n,v,vMax,spin,ivb,hb,ext}}}]}} */
-var DEV_TABS={dev:1,dperf:1,dbb:1,dpit:1,dadd:1,dpl:1,dnotes:1,dplans:1,dall:1};
+var DEV_TABS={dev:1,dperf:1,dbb:1,dpit:1,dadd:1,dpl:1,dnotes:1,dplans:1,dall:1,ddepth:1};
 var DEV_TESTS=[["wt","Body weight","lb",0,"Body"],["s10","10-yard sprint","s",-1,"Speed"],["s30","30-yard sprint","s",-1,"Speed"],["s60","60-yard sprint","s",-1,"Speed"],["agil","Pro agility (5-10-5)","s",-1,"Speed"],
   ["vj","Vertical jump","in",1,"Power"],["bj","Broad jump","in",1,"Power"],["mb","Rotational med ball throw","mph",1,"Power"],
   ["dl","Trap bar deadlift","lb",1,"Strength"],["sq","Squat","lb",1,"Strength"],["grip","Grip strength","lb",1,"Strength"],["er","Shoulder external rotation","deg",0,"Mobility"],["ir","Shoulder internal rotation","deg",0,"Mobility"]];
 var DEV_PT={FB:"Fastball",SI:"Sinker",CT:"Cutter",SL:"Slider",CB:"Curveball",CH:"Changeup",SP:"Splitter",OT:"Other"};
 var DEVD={team:"",loaded:false,state:"",data:null},DEV_T=null,DEVFAIL={};
-function devBlank(){return{v:1,sample:false,roles:{},extra:[],hide:{},perf:{},bb:{},pit:{},notes:[],plans:[]};}
+function devBlank(){return{v:1,sample:false,roles:{},extra:[],hide:{},perf:{},bb:{},pit:{},notes:[],plans:[],goals:{}};}
 function devSeason(){var t=teamFolder(usGet());if(!t)return null;var ys=Object.keys(t.s).sort();return ys.length?ys[ys.length-1]:null;}
 function devTeam(){var f=usGet(),y=devSeason();return f&&y?CACHE[f+"_"+y]:null;}
 function devNeedsTeam(){var f=usGet(),y=devSeason();return !!(f&&y&&!CACHE[f+"_"+y]&&!DEVFAIL[f+"_"+y]);}
-function devLoad(cb){var f=usGet();DEVD={team:f,loaded:true,state:"",data:devBlank()};
-  function take(j){if(j&&typeof j==="object"){var b=devBlank();for(var k in b)if(j[k]!=null)b[k]=j[k];DEVD.data=b;}}
-  if(!ACCT.on){try{take(JSON.parse(localStorage.getItem("d3s_dev_"+f)||"null"));}catch(e){}cb();return;}
-  function local(){DEVD.local=true;try{take(JSON.parse(localStorage.getItem("d3s_dev_"+f)||"null"));}catch(e){}DEVD.state="Shared saving is not switched on yet, so this is kept on this device only.";cb();}
-  fetch("/api/dev?team="+encodeURIComponent(f),{credentials:"same-origin"}).then(function(r){if(r.status===404){local();return null;}return r.ok?r.json():false;}).then(function(j){if(j===null)return;if(j&&j.data)take(j.data);else if(j===false)DEVD.state="Could not load the development data.";cb();}).catch(function(){DEVD.state="Could not load the development data.";cb();});}
+/* Saving. Opened as a file: one record in this browser. Online with the Python backend ("api"): every change is sent
+   as its own record, worked out by comparing what the server last had with what is on screen now. Online without the
+   backend ("kv"): the whole record is saved at once, as before. */
+function devFlat(D0){var o={};function put(k,op){o[k]=JSON.stringify(op);}
+  for(var k in D0.roles||{})put("role|"+k,{t:"role",k:k,v:D0.roles[k]});
+  (D0.extra||[]).forEach(function(x){var k2=nkey(x.n);if(k2)put("extra|"+k2,{t:"extra",k:k2,v:{n:x.n,role:x.role||"H",num:x.num||"",pos:x.pos||"",yr:x.yr||"",bt:x.bt||""}});});
+  for(k in D0.hide||{})if(D0.hide[k])put("hide|"+k,{t:"hide",k:k,v:true});
+  ["perf","bb","pit"].forEach(function(kind){for(var pk in D0[kind]||{})(D0[kind][pk]||[]).forEach(function(s){var src=s.src||"";put(kind+"|"+pk+"|"+s.d+"|"+src,{t:kind,k:pk,d:s.d,src:src,v:kind==="perf"?s.t:s});});});
+  for(k in D0.goals||{})(D0.goals[k]||[]).forEach(function(g){put("goal|"+g.id,{t:"goal",id:g.id,k:k,v:{m:g.m,target:g.target,by:g.by||"",note:g.note||"",set:g.set||"",smp:g.smp?1:0}});});
+  (D0.notes||[]).forEach(function(g){put("game|"+g.id,{t:"game",id:g.id,v:{d:g.d,opp:g.opp||"",res:g.res||"",smp:g.smp?1:0}});
+    (g.items||[]).forEach(function(it,i){put("note|"+it.id,{t:"note",id:it.id,game:g.id,pos:i,v:{txt:it.txt,cat:it.cat,tags:it.tags||[],prac:!!it.prac,plan:it.plan||null}});});});
+  (D0.plans||[]).forEach(function(pl){put("plan|"+pl.id,{t:"plan",id:pl.id,v:{d:pl.d,title:pl.title||"",smp:pl.smp?1:0}});
+    (pl.blocks||[]).forEach(function(b,i){put("block|"+b.id,{t:"block",id:b.id,plan:pl.id,pos:i,v:{min:String(b.min==null?"":b.min),what:b.what,grp:b.grp||"",tags:b.tags||[],note:b.note||"",from:b.from||null}});});});
+  put("sample",{t:"sample",v:!!D0.sample});return o;}
+function devDiff(prev,cur){var ops=[],k;for(k in cur)if(prev[k]!==cur[k])ops.push(JSON.parse(cur[k]));
+  for(k in prev)if(!(k in cur)){var op=JSON.parse(prev[k]);op.v=null;ops.push(op);}return ops;}
+function devTake(j){var b=devBlank();if(j&&typeof j==="object")for(var k in b)if(j[k]!=null)b[k]=j[k];return b;}
+function devLoad(cb){var f=usGet();DEVD={team:f,loaded:true,state:"",data:devBlank(),mode:"file",snap:null,at:Date.now()};
+  if(!ACCT.on){try{DEVD.data=devTake(JSON.parse(localStorage.getItem("d3s_dev_"+f)||"null"));}catch(e){}cb();return;}
+  function local(){DEVD.mode="local";try{DEVD.data=devTake(JSON.parse(localStorage.getItem("d3s_dev_"+f)||"null"));}catch(e){}DEVD.state="Shared saving is not switched on yet, so this is kept on this device only.";cb();}
+  function fail(msg){DEVD.mode="failed";DEVD.state=msg||"Could not load the development data. Reload the page to try again; nothing can be saved until it loads.";cb();}
+  fetch("/api/dev?team="+encodeURIComponent(f),{credentials:"same-origin"}).then(function(r){if(r.status===404){local();return null;}return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:false,j:null};});})
+    .then(function(x){if(x===null)return;if(!x.ok||!x.j){fail(x.j&&x.j.error);return;}DEVD.mode=x.j.mode==="api"?"api":"kv";DEVD.data=devTake(x.j.data);if(DEVD.mode==="api")DEVD.snap=devFlat(DEVD.data);cb();}).catch(function(){fail();});}
 function devNote(){var e=$("devState");if(e)e.textContent=DEVD.state;}
-function devSave(){clearTimeout(DEV_T);DEVD.state="Saving…";devNote();DEV_T=setTimeout(function(){
-  if(!ACCT.on||DEVD.local){try{localStorage.setItem("d3s_dev_"+DEVD.team,JSON.stringify(DEVD.data));DEVD.state=DEVD.local?"Saved on this device only.":"Saved on this device.";}catch(e){DEVD.state="Could not save on this device.";}devNote();return;}
+function devPush(){if(DEVD.busy){DEVD.again=true;return;}var now=devFlat(DEVD.data),ops=devDiff(DEVD.snap,now);
+  if(!ops.length){DEVD.state="Saved for everyone on your staff.";devNote();return;}DEVD.busy=true;
+  function done(ok,msg){DEVD.busy=false;if(ok)DEVD.snap=now;DEVD.state=ok?"Saved for everyone on your staff.":(msg||"Could not save. Check the connection; your changes are still on this screen and will be sent with the next save.");devNote();
+    if(DEVD.again){DEVD.again=false;devPush();}}
+  fetch("/api/dev",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({team:DEVD.team,ops:ops})})
+    .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};},function(){return{ok:false,j:null};});}).then(function(x){done(x.ok&&x.j&&x.j.ok,x.j&&x.j.error);}).catch(function(){done(false);});}
+function devSave(){clearTimeout(DEV_T);if(DEVD.mode==="failed"){DEVD.state="Not saved: the development data did not load. Reload the page first.";devNote();return;}
+  DEVD.state="Saving…";devNote();DEV_T=setTimeout(function(){
+  if(DEVD.mode==="file"||DEVD.mode==="local"){try{localStorage.setItem("d3s_dev_"+DEVD.team,JSON.stringify(DEVD.data));DEVD.state=DEVD.mode==="local"?"Saved on this device only.":"Saved on this device.";}catch(e){DEVD.state="Could not save on this device.";}devNote();return;}
+  if(DEVD.mode==="api"){devPush();return;}
   fetch("/api/dev",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({team:DEVD.team,data:DEVD.data})}).then(function(r){DEVD.state=r.ok?"Saved for everyone on your staff.":"Could not save. Check the connection and try again.";devNote();}).catch(function(){DEVD.state="Could not save. Check the connection and try again.";devNote();});},400);}
+/* pick up what other coaches have saved: at most once a minute, never while a save is pending or someone is typing */
+function devRefresh(){if(DEVD.mode!=="api"||DEVD.busy||Date.now()-DEVD.at<60000)return;DEVD.at=Date.now();var team=DEVD.team;
+  fetch("/api/dev?team="+encodeURIComponent(team),{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.data||DEVD.team!==team||DEVD.busy||DEVD.mode!=="api")return;var cur=devFlat(DEVD.data);if(devDiff(DEVD.snap,cur).length)return;
+    var nd=devTake(j.data),nf=devFlat(nd);if(!devDiff(cur,nf).length)return;var ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.value)return;
+    DEVD.data=nd;DEVD.snap=nf;if(DEV_TABS[S.tab])render();}).catch(function(){});}
 /* players and roles */
 function devAutoRole(p){var pos=String(p.pos||"").toUpperCase(),posP=/(^|[^A-Z])(P|RHP|LHP)([^A-Z]|$)/.test(pos),posH=!!pos&&!/^(P|RHP|LHP)$/.test(pos.trim()),pa=p.s&&p.s[0]?p.s[0][0]:0;
   var isP=!!p.p||posP,isH=posH||pa>=20;return isP&&isH?"T":isP?"P":"H";}
-function devPlayers(){var U=devTeam(),D0=DEVD.data,o=[],seen={};
-  if(U)U.players.forEach(function(p){if(p.x)return;var k=nkey(p.n);if(!k||seen[k])return;seen[k]=1;o.push({k:k,n:p.n,num:p.num||"",yr:p.yr||"",pos:p.pos||"",role:D0.roles[k]||devAutoRole(p),auto:!D0.roles[k]});});
-  (D0.extra||[]).forEach(function(x){var k=nkey(x.n);if(!k||seen[k])return;seen[k]=1;o.push({k:k,n:x.n,num:"",yr:"",pos:"",role:D0.roles[k]||x.role||"H",added:true});});
-  return o.filter(function(p){return !D0.hide[p.k];}).sort(function(a,b){return a.n.split(" ").slice(-1)[0].localeCompare(b.n.split(" ").slice(-1)[0]);});}
+function devExtra(){var m={};(DEVD.data.extra||[]).forEach(function(x){var k=nkey(x.n);if(k)m[k]=x;});return m;}
+function devPlayers(all){var U=devTeam(),D0=DEVD.data,o=[],seen={},X=devExtra();
+  function f(x,fld,d){return x&&x[fld]!=null&&x[fld]!==""?x[fld]:d;}
+  if(U)U.players.forEach(function(p){if(p.x)return;var k=nkey(p.n);if(!k||seen[k])return;seen[k]=1;var x=X[k],pos=f(x,"pos",p.pos||"");
+    o.push({k:k,n:p.n,num:f(x,"num",p.num||""),yr:f(x,"yr",p.yr||""),pos:pos,bt:f(x,"bt",[p.b,p.t].filter(Boolean).join("/")),role:D0.roles[k]||devAutoRole(x&&x.pos?{pos:pos,p:p.p,s:p.s}:p),auto:!D0.roles[k],edited:!!x});});
+  (D0.extra||[]).forEach(function(x){var k=nkey(x.n);if(!k||seen[k])return;seen[k]=1;o.push({k:k,n:x.n,num:x.num||"",yr:x.yr||"",pos:x.pos||"",bt:x.bt||"",role:D0.roles[k]||x.role||"H",added:true});});
+  o.sort(function(a,b){return a.n.split(" ").slice(-1)[0].localeCompare(b.n.split(" ").slice(-1)[0]);});
+  return all?o:o.filter(function(p){return !D0.hide[p.k];});}
+function devRoleFrom(txt,pos){txt=String(txt||"").trim();if(/two|both|^t$|^tw/i.test(txt))return "T";if(/^p$|pitch|^rhp$|^lhp$/i.test(txt))return "P";if(/^h$|hit|position|^pp$/i.test(txt))return "H";return pos?devAutoRole({pos:pos}):"";}
+function devPutPlayer(r){var D0=DEVD.data,n=String(r.n||"").replace(/\s+/g," ").trim(),m=n.match(/^([^,]+),\s*(.+)$/);if(m)n=m[2]+" "+m[1];
+  var k=nkey(n);if(!k||n.split(" ").length<2)return "skip";
+  var was=devPlayers(true).filter(function(p){return p.k===k;})[0],x=devExtra()[k];
+  function c(v,max){return String(v==null?"":v).trim().slice(0,max);}
+  var v={n:was?was.n:n.slice(0,80),num:c(r.num,6).replace(/^#/,""),pos:c(r.pos,24),yr:c(r.yr,12),bt:c(r.bt,8).toUpperCase()};
+  v.role=r.role||(x&&x.role)||(was?was.role:"")||devRoleFrom("",v.pos)||"H";
+  if(x){if(!r.blank)["num","pos","yr","bt"].forEach(function(f){if(!v[f])v[f]=x[f]||"";});for(var f in v)x[f]=v[f];}
+  else if(was&&!was.added&&!v.num&&!v.pos&&!v.yr&&!v.bt&&!r.role){}
+  else D0.extra.push(v);
+  if(r.role)D0.roles[k]=r.role;
+  var back=!!D0.hide[k];if(back)delete D0.hide[k];
+  return was?(back?"back":"upd"):"add";}
+function devRosterParse(text){text=String(text||"").replace(/^﻿/,"");
+  var R=/\t/.test(text)?text.split(/\r?\n/).filter(function(l){return l.trim();}).map(function(l){return l.split("\t");}):devCsv(text);
+  R=R.filter(function(r){return r.join("").trim();});if(!R.length)return [];
+  var hd=R[0].map(function(h){return h.trim().toLowerCase();}),has=hd.some(function(h){return /^(name|player|full name|athlete|first|first name|last|last name)$/.test(h);});
+  var C=has?{n:devCol(hd,["name","player","full name","athlete"]),fn:devCol(hd,["first","first name"]),ln:devCol(hd,["last","last name"]),num:devCol(hd,["#","no","no.","number","num","jersey"]),pos:devCol(hd,["pos","pos.","position","positions"]),yr:devCol(hd,["yr","yr.","year","class","cl","cl."]),bt:devCol(hd,["b/t","bt","bats/throws"]),b:devCol(hd,["bats","b"]),t:devCol(hd,["throws","t"]),role:devCol(hd,["role","group"])}:{n:0,fn:-1,ln:-1,num:1,pos:2,yr:3,bt:4,b:-1,t:-1,role:5};
+  function g(r,i){return i>=0&&r[i]!=null?String(r[i]).trim():"";}
+  return (has?R.slice(1):R).map(function(r){var n=g(r,C.n)||(g(r,C.fn)+" "+g(r,C.ln)).trim(),pos=g(r,C.pos);
+    return {n:n,num:g(r,C.num),pos:pos,yr:g(r,C.yr),bt:g(r,C.bt)||[g(r,C.b),g(r,C.t)].filter(Boolean).join("/"),role:devRoleFrom(g(r,C.role),"")};});}
+function devAddMany(list){var c={add:0,upd:0,back:0,skip:0};list.forEach(function(r){c[devPutPlayer(r)]++;});
+  var out=[];if(c.add)out.push(c.add+" added");if(c.upd)out.push(c.upd+" updated");if(c.back)out.push(c.back+" put back on the list");if(c.skip)out.push(c.skip+" skipped (needs a first and last name)");return out.join(", ")||"Nothing to add.";}
 function devHits(p){return p.role==="H"||p.role==="T";}function devPitches(p){return p.role==="P"||p.role==="T";}
 function devRoleTxt(r){return{H:"Position player",P:"Pitcher",T:"Two-way"}[r];}
 function devLast(a){return a&&a.length?a.slice().sort(function(x,y){return x.d<y.d?1:-1;})[0]:null;}
@@ -3023,14 +3084,23 @@ function devTop(title,note){return '<div class="card np"><h3>'+title+'</h3><div 
 function devEmpty(what){return '<div class="note devempty">No '+what+' yet. <button class="lnk" data-go="dadd">Add data</button></div>';}
 function devLink(p){return '<a href="#" class="devp" data-dp="'+p.k+'">'+esc(p.n)+"</a>";}
 /* our players */
-function vDevRoster(){var P=devPlayers(),D0=DEVD.data;
+function devRoleSel(id,cur,auto){return '<select '+id+'>'+(auto?'<option value="">From position</option>':"")+["H","P","T"].map(function(r){return '<option value="'+r+'"'+(r===cur?" selected":"")+">"+devRoleTxt(r)+"</option>";}).join("")+"</select>";}
+function vDevRoster(){var P=devPlayers(),D0=DEVD.data,off=devPlayers(true).filter(function(p){return D0.hide[p.k];});
   var rows=P.map(function(p){var pf=devLast(D0.perf[p.k]),bb=devLast(D0.bb[p.k]),pt=devLast(D0.pit[p.k]),fb=devFB(pt);
-    return "<tr><td class=\"l\">"+devLink(p)+'</td><td>'+esc(p.num)+'</td><td class="l">'+esc(p.pos)+'</td><td class="l"><select class="devsel" data-role="'+p.k+'">'+["H","P","T"].map(function(r){return '<option value="'+r+'"'+(r===p.role?" selected":"")+">"+devRoleTxt(r)+"</option>";}).join("")+"</select></td><td>"
-      +(pf?devDate(pf.d):"–")+"</td><td>"+(devHits(p)?(bb?devDate(bb.d)+" · "+dn(bb.ev)+" mph":"–"):'<span class="devna">n/a</span>')+"</td><td>"+(devPitches(p)?(pt?devDate(pt.d)+(fb?" · "+dn(fb.v)+" mph":""):"–"):'<span class="devna">n/a</span>')+"</td><td>"+(devNoteItems(function(it){return (it.tags||[]).indexOf(p.k)>=0;}).length||"–")+"</td></tr>";}).join("");
+    var r="<tr><td class=\"l\">"+devLink(p)+(p.added?' <span class="devnew">added</span>':"")+'</td><td>'+esc(p.num)+'</td><td class="l">'+esc(p.pos)+'</td><td class="l">'+esc(p.yr)+'</td><td>'+esc(p.bt)+'</td><td class="l"><select class="devsel" data-role="'+p.k+'">'+["H","P","T"].map(function(r){return '<option value="'+r+'"'+(r===p.role?" selected":"")+">"+devRoleTxt(r)+"</option>";}).join("")+'</select></td><td class="np"><button class="lnk" data-dedit="'+p.k+'">'+(S.dedit===p.k?"Close":"Edit")+"</button></td><td>"
+      +(pf?devDate(pf.d):"–")+"</td><td>"+(devHits(p)?(bb?devDate(bb.d)+" · "+dn(bb.ev)+" mph":"–"):'<span class="devna">n/a</span>')+"</td><td>"+(devPitches(p)?(pt?devDate(pt.d)+(fb?" · "+dn(fb.v)+" mph":""):"–"):'<span class="devna">n/a</span>')+"</td><td>"+(devNoteItems(function(it){return (it.tags||[]).indexOf(p.k)>=0;}).length||"–")+"</td><td>"+devGoalCount(p)+"</td></tr>";
+    if(S.dedit===p.k)r+='<tr class="devedit np"><td colspan="12" class="l"><div class="devform"><label># <input id="dvEdNum" value="'+esc(p.num)+'" style="width:60px" maxlength="6"></label><label>Position <input id="dvEdPos" value="'+esc(p.pos)+'" style="width:110px" maxlength="24"></label><label>Class <input id="dvEdYr" value="'+esc(p.yr)+'" style="width:80px" maxlength="12"></label><label>Bats/throws <input id="dvEdBt" value="'+esc(p.bt)+'" style="width:70px" maxlength="8"></label><button class="btn" data-dv="saveplayer">Save</button><button class="btn gh" data-dv="offplayer">'+(p.added?"Delete "+esc(p.n.split(" ")[0]):"Take off the list")+"</button></div>"
+      +'<div class="note">'+(p.added?"You added this player. Deleting him here keeps any numbers already entered for him, so adding him back under the same name brings them back.":"He comes from the team roster. Taking him off hides him on the Development side only, and you can put him back below.")+"</div></td></tr>";
+    return r;}).join("");
   return devTop("Our players","Everyone gets sports performance. Position players get batted ball, pitchers get pitching, and two-way players get both. The role is read from the roster and last season; change it here if it is wrong.")
-    +'<div class="card"><h3>'+P.length+' players</h3><div class="devscroll"><table class="mx devt"><tr><th class="l">Player</th><th>#</th><th class="l">Pos</th><th class="l">Role</th><th>Last performance test</th><th>Last batted-ball session</th><th>Last pitching session</th><th>Game notes</th></tr>'+rows+"</table></div>"
-    +'<div class="devadd"><label>Add a player who is not on the roster yet <input id="devNewN" placeholder="First and last name"></label> <select id="devNewR"><option value="H">Position player</option><option value="P">Pitcher</option><option value="T">Two-way</option></select> <button class="btn gh" data-dv="addp">Add</button></div>'
-    +'<div class="devadd"><b>Print full player reports</b> <span class="note">Game results and development data together, one player per page or more.</span><div class="devprbtns"><button class="btn" data-dv="allrep" data-f="all">Every player</button><button class="btn gh" data-dv="allrep" data-f="H">Position players</button><button class="btn gh" data-dv="allrep" data-f="P">Pitchers</button></div></div></div>';}
+    +'<div class="card"><h3>'+P.length+' players</h3>'+(P.length?'<div class="devscroll"><table class="mx devt"><tr><th class="l">Player</th><th>#</th><th class="l">Pos</th><th class="l">Class</th><th>B/T</th><th class="l">Role</th><th class="np"></th><th>Last performance test</th><th>Last batted-ball session</th><th>Last pitching session</th><th>Game notes</th><th>Goals reached</th></tr>'+rows+"</table></div>":'<div class="note">No players yet. Add them below, one at a time or by pasting your roster.</div>')
+    +'<div class="devadd"><b>Print full player reports</b> <span class="note">Game results and development data together, one player per page or more.</span><div class="devprbtns"><button class="btn" data-dv="allrep" data-f="all">Every player</button><button class="btn gh" data-dv="allrep" data-f="H">Position players</button><button class="btn gh" data-dv="allrep" data-f="P">Pitchers</button></div></div></div>'
+    +'<div class="card np"><h3>Add a player</h3><div class="note">For anyone who is not on the list yet: fall arrivals, incoming freshmen, transfers, or a whole new roster before the season file exists.</div>'
+    +'<div class="devform"><label>Name <input id="devNewN" placeholder="First and last name" style="width:200px" maxlength="80"></label><label># <input id="devNewNum" style="width:60px" maxlength="6"></label><label>Position <input id="devNewPos" placeholder="SS, RHP, C/1B" style="width:120px" maxlength="24"></label><label>Class <input id="devNewYr" placeholder="Fr." style="width:80px" maxlength="12"></label><label>Bats/throws <input id="devNewBt" placeholder="R/R" style="width:70px" maxlength="8"></label><label>Role '+devRoleSel('id="devNewR"',"",true)+'</label><button class="btn" data-dv="addp">Add player</button></div><div id="devNewOut" class="note devout">'+esc(S.dmsg1||"")+"</div>"
+    +'<div class="devadd"><b>Add several at once</b> <span class="note">Paste from a spreadsheet or type one player per line: Name, #, Position, Class, Bats/throws, Role. Only the name is required. A header row is fine, and so are separate first and last name columns.</span>'
+    +'<textarea id="devBulk" class="devta" rows="5" placeholder="Sam Rivera, 14, SS, Fr., R/R&#10;Cole Benton, 31, RHP, So., L/R&#10;Drew Maki, 7, OF/RHP, Jr., L/L, Two-way" style="margin-top:8px"></textarea>'
+    +'<button class="btn" data-dv="addbulk">Add these players</button> <label class="btn gh devfile">Upload a roster file (.csv)<input type="file" id="devRosterFile" accept=".csv,.txt,.tsv" hidden></label><div id="devBulkOut" class="note devout">'+esc(S.dmsg2||"")+"</div></div></div>"
+    +(off.length?'<div class="card np"><h3>Taken off the list ('+off.length+')</h3><div class="note">Their numbers are kept. Put a player back to see him again.</div><div class="devoff">'+off.map(function(p){return "<span>"+esc(p.n)+' <button class="lnk" data-dback="'+p.k+'">Put back</button></span>';}).join("")+"</div></div>":"");}
 /* one player */
 /* progress helpers: a series is [{d,v}] oldest first */
 function devDp(unit){return unit==="s"?2:unit==="lb"||unit==="deg"||unit==="rpm"||unit==="%"?0:1;}
@@ -3050,7 +3120,7 @@ function devKey(){return '<div class="note devkey"><span class="devup">Green</sp
 function devHist(title,head,rows){return rows.length>1?'<details class="devdet"><summary>'+title+" ("+rows.length+')</summary><div class="devscroll"><table class="mx devt"><tr>'+head+"</tr>"+rows.join("")+"</table></div></details>":"";}
 function vDevPlayer(key,batch){var P=devPlayers(),p=P.filter(function(x){return x.k===(key||S.dplayer);})[0],D0=DEVD.data;
   if(!p)return '<div class="empty"><h2>Player not found</h2><p><button class="lnk" data-go="dev">Back to our players</button></p></div>';
-  var o=['<div class="card"><div class="devhd"><div><div class="devnm">'+esc(p.n)+'</div><div class="note">'+[p.num?"#"+esc(p.num):"",esc(p.pos),esc(p.yr),devRoleTxt(p.role)].filter(Boolean).join(" · ")+'</div></div><span class="np" style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-dv="printrep">Print full report</button><button class="btn gh" data-dv="addfor">Add data for him</button></span></div><span id="devState" class="devst np">'+esc(DEVD.state)+"</span>"+devGlance(p)+devKey()+"</div>",devGameCard(p)];
+  var o=['<div class="card"><div class="devhd"><div><div class="devnm">'+esc(p.n)+'</div><div class="note">'+[p.num?"#"+esc(p.num):"",esc(p.pos),esc(p.yr),devRoleTxt(p.role)].filter(Boolean).join(" · ")+'</div></div><span class="np" style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-dv="printrep">Print full report</button><button class="btn gh" data-dv="addfor">Add data for him</button></span></div><span id="devState" class="devst np">'+esc(DEVD.state)+"</span>"+devGlance(p)+devKey()+"</div>",devGoalsCard(p,batch),devGameCard(p)];
   o.unshift('<div class="devpr">'+esc((teamFolder(usGet())||{}).n||"")+" · Player report · "+devDate(new Date().toISOString().slice(0,10))+"</div>");
   var days=devSorted(D0.perf[p.k]),rows=DEV_TESTS.map(function(t){var av=devTeamAvg(t[0]);return devProgRow(t[1],t[2],devSeriesPerf(p.k,t[0]),t[3],"<td>"+(av==null?"–":dn(av,devDp(t[2])))+"</td>");}).join("");
   o.push('<div class="card"><h3>Sports performance</h3>'+(rows?'<div class="devscroll"><table class="mx devt"><tr><th class="l">Test</th>'+DEV_PROG_HD+"<th>Team average</th></tr>"+rows+"</table></div>"
@@ -3119,6 +3189,8 @@ function devGameCard(p){var rows=devGameRows(p.k),H=rows.filter(function(r){retu
         +(r&&r.p.s[2]&&r.p.s[2][0]>=15?f3(opsOf(line(r.p.s[2]))):"–")+"</td><td>"+(r&&r.p.s[1]&&r.p.s[1][0]>=15?f3(opsOf(line(r.p.s[1]))):"–")+"</td></tr>";};
     o.push('<h4 class="devh4">At the plate</h4><div class="devscroll"><table class="mx devt"><tr><th class="l">Season</th><th>PA</th><th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th><th>Extra-base hits</th><th>HR</th><th>Strikeouts</th><th>Walks</th><th>Steals</th><th>OPS vs RHP</th><th>OPS vs LHP</th></tr>'
       +H.slice().reverse().map(function(r){return hr(lab(r),r,r.p.s[0]);}).join("")+(H.length>1?hr("Career",null,devSum(H,function(r){return r.p.s[0];}),"cav"):"")+"</table></div>");}
+  var PG=Pt.length?devPitGradeFor(p):null;
+  if(PG)o.push('<div class="devgr"><span class="note">Pitching grades this season, 1 to 5</span> '+PTOOLS.map(function(t){return "<span>"+t[1]+" <b>"+PG.g[t[0]]+"</b></span>";}).join("")+(PG.thin?' <span class="note">(few batters faced, so treat as a rough read)</span>':"")+"</div>");
   if(Pt.length){var pr=function(l0,q,cls){var l=line(q.s);if(!l)return "";return '<tr class="'+(cls||"")+'"><td class="l"><b>'+l0+"</b></td><td>"+q.g+"</td><td>"+q.gs+"</td><td><b>"+ipTxt(q.o)+"</b></td><td>"+(q.o?(9*q.r/(q.o/3)).toFixed(2):"–")+"</td><td>"+l.pa+"</td><td>"+pc0(l.k)+"</td><td>"+pc0(l.bb)+"</td><td>"+f3(l.avg)+"</td><td>"+f3(opsOf(l))+"</td><td>"+l.hr+"</td></tr>";};
     var tot={g:0,gs:0,o:0,r:0,s:devSum(Pt,function(r){return r.p.p.s[0];})};Pt.forEach(function(r){tot.g+=r.p.p.g||0;tot.gs+=r.p.p.gs||0;tot.o+=r.p.p.o||0;tot.r+=r.p.p.r||0;});
     o.push('<h4 class="devh4">On the mound</h4><div class="devscroll"><table class="mx devt"><tr><th class="l">Season</th><th>Games</th><th>Starts</th><th>Innings</th><th>Runs per 9</th><th>Batters faced</th><th>Strikeouts</th><th>Walks</th><th>Opp AVG</th><th>Opp OPS</th><th>HR allowed</th></tr>'
@@ -3136,6 +3208,37 @@ function devGlance(p){var D0=DEVD.data,rows=devGameRows(p.k),cur=rows[rows.lengt
   var nt=devNoteItems(function(x){return (x.tags||[]).indexOf(p.k)>=0;}),open=nt.filter(function(x){return x.it.prac&&!x.it.plan;}).length;
   if(nt.length)it.push(["Game notes",nt.length+" tagging him"+(open?", "+open+" still to work on in practice":"")]);
   return it.length?'<table class="devgl">'+it.map(function(x){return "<tr><th>"+x[0]+"</th><td>"+x[1]+"</td></tr>";}).join("")+"</table>":"";}
+/* ---------- pitching grades (1 to 5) from game results ---------- */
+var PTOOLS=[["ovr","Overall"],["stf","Strikeouts"],["ctl","Control"],["con","Contact allowed"]];
+function devPitRate(U,yr){var Lg=(IDX.league[yr]||{}).pit,L=line(Lg&&Lg[0])||{avg:.296,slg:.42,k:.16,bb:.112,pa:1},lgIso=L.slg-L.avg,K=80,out=[];
+  U.players.forEach(function(p,i){var q=p.p;if(!q||!q.s||!q.s[0]||!q.s[0][0])return;var A=line(q.s[0]),bf=A.pa,rg=function(x,m){return (bf*x+K*m)/(bf+K);};
+    var z={stf:(rg(A.k,L.k)-L.k)/.055,ctl:(L.bb-rg(A.bb,L.bb))/.03,con:.6*(L.avg-rg(A.avg,L.avg))/.04+.4*(lgIso-rg(A.slg-A.avg,lgIso))/.055};z.ovr=.35*z.stf+.3*z.ctl+.35*z.con;
+    var g={};PTOOLS.forEach(function(t){g[t[0]]=tlGrade(z[t[0]]);});out.push({p:p,i:i,q:q,A:A,bf:bf,g:g,z:z,thin:bf<60});});
+  return out.sort(function(a,b){return b.z.ovr-a.z.ovr;});}
+function devPitGradeFor(p){var U=devTeam();if(!U)return null;var R=devPitRate(U,devSeason());for(var i=0;i<R.length;i++)if(nkey(R[i].p.n)===p.k)return R[i];return null;}
+function devPitGradesCard(){var U=devTeam();if(!U)return "";var R=devPitRate(U,devSeason());if(!R.length)return "";
+  return '<div class="card" style="margin-top:14px"><h3>Pitching grades</h3><div style="overflow:auto"><table class="mx"><tr><th class="l">Pitcher</th><th>T</th><th>Yr</th><th>G</th><th>GS</th><th>IP</th><th>Batters</th>'+PTOOLS.map(function(x){return "<th>"+(x[0]==="ovr"?"OVR":x[1])+"</th>";}).join("")+"<th>K%</th><th>BB%</th><th>Opp AVG</th><th>Opp SLG</th><th>Runs per 9</th></tr>"
+    +R.map(function(r){var q=r.q;return '<tr><td class="l"><a href="#" class="devp" data-dp="'+nkey(r.p.n)+'">'+esc(r.p.n)+"</a></td><td>"+(r.p.t||"–")+"</td><td>"+esc(r.p.yr||"–")+"</td><td>"+q.g+"</td><td>"+q.gs+"</td><td>"+ipTxt(q.o)+"</td><td>"+r.bf+"</td>"+PTOOLS.map(function(x){return "<td>"+tlChip(r.g[x[0]],r.thin)+"</td>";}).join("")+"<td>"+pc0(r.A.k)+"</td><td>"+pc0(r.A.bb)+"</td><td>"+f3(r.A.avg)+"</td><td>"+f3(r.A.slg)+"</td><td>"+(q.o?(9*q.r/(q.o/3)).toFixed(2):"–")+"</td></tr>";}).join("")
+    +'</table></div><div class="note" style="margin-top:10px"><b>How to read the grades.</b> The same 1 to 5 scale as the hitters: 3 is the average D3 pitcher, 4 and up a clear strength, 2 and down a clear weakness. <b>Strikeouts</b> is strikeout rate. <b>Control</b> is walk rate. <b>Contact allowed</b> is opponents\' batting average and extra bases per at-bat. '
+    +"<b>Overall</b> is 35% strikeouts, 30% control, 35% contact allowed. Every number is pulled toward average until a pitcher has faced enough hitters; faded grades are pitchers who have faced fewer than 60. These grade game results only: they do not see velocity or pitch shape, which are on each pitcher's Development page, and there are no coach grades for pitchers yet.</div></div>";}
+/* ---------- goals: a target for one measure, tracked against the player's own results ----------
+   goals: {playerKey:[{id, m:"perf:vj"|"bb:ev"|"pit:v", target, by, note, set}]} */
+function devMeasures(p){var o=[];DEV_TESTS.forEach(function(t){o.push({id:"perf:"+t[0],label:t[1],unit:t[2],dir:t[3],grp:"Sports performance",ser:function(){return devSeriesPerf(p.k,t[0]);}});});
+  if(devHits(p))[["ev","Average exit velo","mph",1],["evMax","Max exit velo","mph",1],["hard","Hard-hit rate (90+)","%",1],["sweet","Sweet-spot rate","%",1]].forEach(function(m){o.push({id:"bb:"+m[0],label:m[1],unit:m[2],dir:m[3],grp:"Batted ball",ser:function(){return devSeriesBB(p.k,m[0]);}});});
+  if(devPitches(p))[["v","Fastball velo","mph",1],["vMax","Fastball max velo","mph",1],["strike","Strike rate","%",1]].forEach(function(m){o.push({id:"pit:"+m[0],label:m[1],unit:m[2],dir:m[3],grp:"Pitching",ser:function(){return devSeriesPit(p.k,"*",m[0]);}});});
+  return o;}
+function devGoalState(g,M){var m=M.filter(function(x){return x.id===g.m;})[0];if(!m)return null;var a=m.ser(),cur=a.length?a[a.length-1]:null,st=null;
+  a.forEach(function(x){if(x.d<=g.set)st=x;});if(!st&&a.length)st=a[0];
+  var dir=m.dir||(st&&g.target<st.v?-1:1),reached=cur?dir*(cur.v-g.target)>=0:false,span=st?g.target-st.v:0,pct=reached?1:(cur&&st&&span?Math.max(0,Math.min(1,(cur.v-st.v)/span)):0),today=new Date().toISOString().slice(0,10);
+  return{m:m,cur:cur,st:st,reached:reached,pct:pct,late:!reached&&g.by&&g.by<today,left:cur?Math.abs(g.target-cur.v):null};}
+function devGoalsCard(p,batch){var G=(DEVD.data.goals||{})[p.k]||[],M=devMeasures(p),today=new Date().toISOString().slice(0,10),grp="";
+  var rows=G.map(function(g){var s=devGoalState(g,M);if(!s)return "";var dp=devDp(s.m.unit),u=s.m.unit?" "+s.m.unit:"";
+    return '<tr><td class="l"><b>'+s.m.label+"</b>"+(g.note?'<div class="devsub">'+esc(g.note)+"</div>":"")+"</td><td>"+(s.st?dn(s.st.v,dp)+u+'<div class="devsub">'+devDate(s.st.d)+"</div>":"–")+"</td><td><b>"+(s.cur?dn(s.cur.v,dp)+u:"–")+"</b>"+(s.cur?'<div class="devsub">'+devDate(s.cur.d)+"</div>":"")+"</td><td><b>"+dn(g.target,dp)+"</b>"+u+"</td><td>"+(g.by?devDate(g.by):"–")
+      +'</td><td class="devgbar"><span class="devbar"><span style="width:'+Math.round(100*s.pct)+'%"></span></span></td><td class="l">'+(s.reached?'<span class="devup">Reached</span>':!s.cur?'<span class="devna">No results yet</span>':(s.late?'<span class="devdn">Past the date</span>, ':"")+dn(s.left,dp)+u+" to go")+'</td><td class="np"><button class="lnk devdel" data-delgoal="'+g.id+'">Remove</button></td></tr>';}).join("");
+  var opts=M.map(function(m){var h=(m.grp!==grp?(grp?"</optgroup>":"")+'<optgroup label="'+m.grp+'">':"")+'<option value="'+m.id+'">'+m.label+(m.unit?" ("+m.unit+")":"")+"</option>";grp=m.grp;return h;}).join("")+"</optgroup>";
+  return '<div class="card"><h3>Goals</h3>'+(rows?'<div class="devscroll"><table class="mx devt"><tr><th class="l">Goal</th><th>When set</th><th>Now</th><th>Target</th><th>By</th><th>Progress</th><th class="l">Status</th><th class="np"></th></tr>'+rows+"</table></div>":'<div class="note">No goals set for him yet.</div>')
+    +(batch?"":'<div class="devadd np"><div class="devform"><label>Measure <select id="dvGlM">'+opts+'</select></label><label>Target <input type="number" step="any" id="dvGlT" style="width:110px"></label><label>By <input type="date" id="dvGlB"></label><label style="flex:1 1 220px">Note <input id="dvGlN" placeholder="Why, or how he gets there"></label></div><button class="btn gh" data-dv="addgoal">Set goal</button><div id="devGlOut" class="note devout"></div></div>')+"</div>";}
+function devGoalCount(p){var G=(DEVD.data.goals||{})[p.k]||[];if(!G.length)return "–";var M=devMeasures(p),n=0;G.forEach(function(g){var s=devGoalState(g,M);if(s&&s.reached)n++;});return n+" of "+G.length;}
 /* ---------- game notes and practice plans ----------
    notes: [{id,d,opp,res,items:[{id,txt,cat,tags:[playerKey],prac:bool,plan:planId|null}]}]
    plans: [{id,d,title,blocks:[{id,min,what,grp,tags:[playerKey],note,from:noteItemId|null}]}] */
@@ -3269,22 +3372,43 @@ function devSample(){var D0=DEVD.data,seed=7;function rnd(){seed=(seed*16807)%21
   var g1={id:devId(),smp:1,d:"2026-11-14",opp:"Sample opponent",res:"L 3-6",items:[it("Chased breaking balls below the zone with two strikes in three straight at-bats.","Hitting",[H[0]],1),it("Fell behind 9 of 14 hitters; fastball command arm-side was the issue.","Pitching",[PT[0]],1),it("Two good reads on balls in the dirt, took the extra base both times.","Baserunning",[H[1]],0)]};
   var g2={id:devId(),smp:1,d:"2026-11-15",opp:"Sample opponent",res:"W 7-2",items:[it("Late covering second on the steal twice. Needs work with the catchers on timing.","Defense",[H[2],H[3]],1),it("Changeup was the best pitch he had; threw it in any count.","Pitching",[PT[1]],0)]};
   var pl={id:devId(),smp:1,d:"2026-11-17",title:"Sample practice",blocks:[{id:devId(),min:15,what:"Throwing program and arm care",grp:"Everyone",tags:[],note:"",from:null},{id:devId(),min:25,what:g1.items[0].txt,grp:"Position players",tags:g1.items[0].tags.slice(),note:"From 11/14/26 vs Sample opponent",from:g1.items[0].id}]};
-  g1.items[0].plan=pl.id;D0.notes=(D0.notes||[]).concat([g1,g2]);D0.plans=(D0.plans||[]).concat([pl]);}
+  g1.items[0].plan=pl.id;D0.notes=(D0.notes||[]).concat([g1,g2]);D0.plans=(D0.plans||[]).concat([pl]);
+  D0.goals=D0.goals||{};P.forEach(function(q){var a=[],L=devSeriesPerf(q.k,"vj"),l=L[L.length-1];if(l)a.push({id:devId(),smp:1,m:"perf:vj",target:Math.round(l.v+1.5),by:"2027-02-01",note:"Sample goal",set:"2026-09-14"});
+    if(devHits(q)){var e=devSeriesBB(q.k,"ev");if(e.length)a.push({id:devId(),smp:1,m:"bb:ev",target:Math.round(e[0].v+1),by:"2027-02-01",note:"Sample goal",set:"2026-09-14"});}
+    if(devPitches(q)){var v=devSeriesPit(q.k,"*","v");if(v.length)a.push({id:devId(),smp:1,m:"pit:v",target:Math.round(v[0].v+2),by:"2027-02-01",note:"Sample goal",set:"2026-09-14"});}
+    if(a.length)D0.goals[q.k]=(D0.goals[q.k]||[]).concat(a);});}
 function devClearSample(){var D0=DEVD.data;D0.sample=false;["perf","bb","pit"].forEach(function(k){for(var p in D0[k]){D0[k][p]=D0[k][p].filter(function(s){return s.src!=="Sample";});if(!D0[k][p].length)delete D0[k][p];}});
-  D0.notes=(D0.notes||[]).filter(function(g){return !g.smp;});D0.plans=(D0.plans||[]).filter(function(g){return !g.smp;});}
+  D0.notes=(D0.notes||[]).filter(function(g){return !g.smp;});D0.plans=(D0.plans||[]).filter(function(g){return !g.smp;});
+  for(var gk in (D0.goals||{})){D0.goals[gk]=D0.goals[gk].filter(function(g){return !g.smp;});if(!D0.goals[gk].length)delete D0.goals[gk];}}
 /* page */
 function vDev(){var f=usGet(),t=f?teamFolder(f):null;
   if(!t)return usPicker()+'<div class="empty"><h2>'+(ACCT.on&&!ACCT.admin?"No team on this account":"Set our team")+"</h2><p>The development side is about our own players, so it needs to know which team is ours.</p></div>";
   if(!devTeam())return '<div class="empty"><h2>No roster on file for '+esc(t.n)+"</h2><p>Players can still be added by hand once a roster season is loaded.</p></div>";
-  return {dev:vDevRoster,dperf:vDevPerf,dbb:vDevBB,dpit:vDevPit,dadd:vDevAdd,dpl:function(){return vDevPlayer();},dall:vDevAll,dnotes:vDevNotes,dplans:vDevPlans}[S.tab]();}
+  return {dev:vDevRoster,dperf:vDevPerf,dbb:vDevBB,dpit:vDevPit,dadd:vDevAdd,dpl:function(){return vDevPlayer();},dall:vDevAll,dnotes:vDevNotes,dplans:vDevPlans,
+    ddepth:function(){var keep=S.season,h;S.season=devSeason();try{h=vDepth(devTeam());}finally{S.season=keep;}return h+devPitGradesCard();}}[S.tab]();}
 function devOut(id,msg){var e=$(id);if(e)e.textContent=msg;}
 function devBind(){var D0=DEVD.data;if(!D0)return;var NH=devNotesBind();
   [].forEach.call(document.querySelectorAll("[data-dp]"),function(a){a.onclick=function(e){e.preventDefault();S.dplayer=a.getAttribute("data-dp");S.tab="dpl";setHash();render();window.scrollTo(0,0);};});
+  [].forEach.call(document.querySelectorAll("[data-delgoal]"),function(b){b.onclick=function(){var id=b.getAttribute("data-delgoal");D0.goals=D0.goals||{};D0.goals[S.dplayer]=(D0.goals[S.dplayer]||[]).filter(function(g){return g.id!==id;});if(!D0.goals[S.dplayer].length)delete D0.goals[S.dplayer];devSave();render();};});
+  [].forEach.call(document.querySelectorAll("[data-dedit]"),function(b){b.onclick=function(){var k=b.getAttribute("data-dedit");S.dedit=S.dedit===k?null:k;render();};});
+  [].forEach.call(document.querySelectorAll("[data-dback]"),function(b){b.onclick=function(){delete D0.hide[b.getAttribute("data-dback")];devSave();render();};});
+  var rf=$("devRosterFile");if(rf)rf.onchange=function(){var f=rf.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var L=devRosterParse(String(fr.result));S.dmsg2=L.length?devAddMany(L)+".":"That file has no players in it.";S.dmsg1="";if(L.length)devSave();render();};fr.readAsText(f);};
   [].forEach.call(document.querySelectorAll("[data-role]"),function(s){s.onchange=function(){D0.roles[s.getAttribute("data-role")]=s.value;devSave();render();};});
   [].forEach.call(document.querySelectorAll("[data-dv]"),function(b){b.onclick=function(){var a=b.getAttribute("data-dv");if(NH[a]){NH[a]();return;}
     function val(id){var e=$(id);return e?e.value:"";}function numv(id){var x=parseFloat(val(id));return isNaN(x)?null:x;}
-    if(a==="addp"){var n=val("devNewN").trim();if(n.split(/\s+/).length<2)return;D0.extra.push({n:n,role:val("devNewR")});devSave();render();}
+    if(a==="addp"){var n=val("devNewN").trim(),ex=devPlayers(true).filter(function(p){return p.k===nkey(n);})[0];
+      if(n.split(/\s+/).length<2){$("devNewOut").textContent="Enter a first and last name.";return;}
+      if(ex&&!D0.hide[ex.k]){$("devNewOut").textContent=ex.n+" is already on the list. Use Edit on his row to change his details.";return;}
+      var rs=devPutPlayer({n:n,num:val("devNewNum"),pos:val("devNewPos"),yr:val("devNewYr"),bt:val("devNewBt"),role:val("devNewR")});S.dmsg1=rs==="back"?n+" is back on the list.":n+" added.";S.dmsg2="";devSave();render();}
+    if(a==="addbulk"){var L=devRosterParse(val("devBulk"));if(!L.length){$("devBulkOut").textContent="Paste or type at least one player first.";return;}S.dmsg2=devAddMany(L)+".";S.dmsg1="";devSave();render();}
+    if(a==="saveplayer"||a==="offplayer"){var pk=S.dedit,pp=devPlayers(true).filter(function(p){return p.k===pk;})[0];if(!pp)return;
+      if(a==="saveplayer")devPutPlayer({n:pp.n,num:val("dvEdNum"),pos:val("dvEdPos"),yr:val("dvEdYr"),bt:val("dvEdBt"),blank:1});
+      else if(pp.added){if(!confirm("Delete "+pp.n+" from the list?"))return;D0.extra=D0.extra.filter(function(x){return nkey(x.n)!==pk;});delete D0.roles[pk];}
+      else D0.hide[pk]=1;
+      S.dedit=null;S.dmsg1=S.dmsg2="";devSave();render();}
     else if(a==="printrep"){[].forEach.call(document.querySelectorAll("details.devdet"),function(x){x.open=true;});var pn=devPlayers().filter(function(x){return x.k===S.dplayer;})[0];document.title="Player report - "+(pn?pn.n:"");window.print();}
+    else if(a==="addgoal"){var gt=numv("dvGlT");if(gt==null){devOut("devGlOut","Enter the target number.");return;}D0.goals=D0.goals||{};
+      (D0.goals[S.dplayer]=D0.goals[S.dplayer]||[]).push({id:devId(),m:val("dvGlM"),target:gt,by:val("dvGlB"),note:val("dvGlN").trim(),set:new Date().toISOString().slice(0,10)});devSave();render();}
     else if(a==="allrep"){S.dallf=b.getAttribute("data-f")||"all";S.devGo=true;S.tab="dall";setHash();render();window.scrollTo(0,0);}
     else if(a==="printall"){document.title="Player reports";window.print();}
     else if(a==="scoutpage"){var uf2=usGet();S.player=S.dplayer;S.tab="player";pick(uf2,devSeason());window.scrollTo(0,0);}
