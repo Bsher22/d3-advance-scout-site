@@ -179,16 +179,46 @@ export async function onRequest(context) {
     return json(out);
   }
 
-  // Dugout Development: one record per team (roles, sports performance, batted ball, pitching, game notes, practice plans),
-  // shared by everyone signed in for that team:  dev:<team> -> {data:{...}, updated, by}
+  // Dugout Development: a team's own player-development data, shared by everyone signed in for that team.
   if (path === "/api/dev") {
     const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
     const okTeam = (t) => /^[a-z0-9][a-z0-9._-]{0,79}$/.test(t) && ((user.role || "coach") === "admin" || user.team === t);
+    // With DEV_API_URL and DEV_API_KEY set, the data lives in the Python backend (PostgreSQL) and this only passes requests on,
+    // adding who is asking. Without them it falls back to one saved record per team in the key-value store.
+    const useApi = !!(env.DEV_API_URL && env.DEV_API_KEY);
+    const api = async (team, method, sub, body) => {
+      try {
+        const r = await fetch(String(env.DEV_API_URL).replace(/\/+$/, "") + "/api/v1/development/" + sub, {
+          method, signal: AbortSignal.timeout(20000),
+          headers: { "X-Dugout-Key": env.DEV_API_KEY, "X-Dugout-Team": team, "X-Dugout-User": session.u, "Content-Type": "application/json" },
+          body: body ? JSON.stringify(body) : undefined });
+        let j = null;
+        try { j = await r.json(); } catch (e) { j = null; }
+        return { ok: r.ok && !!j, status: r.status, j };
+      } catch (e) { return { ok: false, status: 0, j: null }; }
+    };
+    const down = () => json({ error: "The development server did not answer. Nothing was lost; try again in a minute." }, 502);
     if (request.method === "GET") {
       const team = String(url.searchParams.get("team") || "");
       if (!okTeam(team)) return json({ error: "Not your team." }, 403);
-      const t = await env.SCOUT_USERS.get("dev:" + team);
-      return json(t ? JSON.parse(t) : { data: null });
+      if (!useApi) {
+        const t = await env.SCOUT_USERS.get("dev:" + team);
+        return json(Object.assign({ mode: "kv" }, t ? JSON.parse(t) : { data: null }));
+      }
+      let st = await api(team, "GET", "state");
+      if (!st.ok) return down();
+      if (st.j.empty && !(await env.SCOUT_USERS.get("dev-moved:" + team))) {       // first visit after the move: carry the old record over once
+        const old = await env.SCOUT_USERS.get("dev:" + team);
+        const blob = old ? (JSON.parse(old).data || null) : null;
+        if (blob) {
+          const mv = await api(team, "POST", "import", { data: blob, only_if_empty: true });
+          if (!mv.ok) return down();
+          st = await api(team, "GET", "state");
+          if (!st.ok) return down();
+        }
+        await env.SCOUT_USERS.put("dev-moved:" + team, new Date().toISOString());
+      }
+      return json({ mode: "api", data: st.j.data });
     }
     if (request.method !== "POST") return json({ error: "GET or POST only." }, 405);
     const raw = await request.text();
@@ -197,10 +227,16 @@ export async function onRequest(context) {
     try { body = JSON.parse(raw); } catch (e) { return json({ error: "Bad request." }, 400); }
     const team = String(body.team || "");
     if (!okTeam(team)) return json({ error: "Not your team." }, 403);
+    if (useApi) {
+      if (!Array.isArray(body.ops)) return json({ error: "This page is out of date. Reload it and try again." }, 409);
+      const r = await api(team, "POST", "ops", { ops: body.ops });
+      if (!r.ok) return r.status >= 400 && r.status < 500 && r.j ? json({ error: (r.j && r.j.detail) || "Could not save." }, r.status) : down();
+      return json(r.j);
+    }
     const d = body.data;
     if (!d || typeof d !== "object" || Array.isArray(d)) return json({ error: "Bad request." }, 400);
     const data = { v: 1, sample: !!d.sample };
-    for (const k of ["roles", "hide", "perf", "bb", "pit"]) data[k] = d[k] && typeof d[k] === "object" && !Array.isArray(d[k]) ? d[k] : {};
+    for (const k of ["roles", "hide", "perf", "bb", "pit", "goals"]) data[k] = d[k] && typeof d[k] === "object" && !Array.isArray(d[k]) ? d[k] : {};
     for (const k of ["extra", "notes", "plans"]) data[k] = Array.isArray(d[k]) ? d[k] : [];
     const out = { data, updated: new Date().toISOString(), by: session.u };
     await env.SCOUT_USERS.put("dev:" + team, JSON.stringify(out));
