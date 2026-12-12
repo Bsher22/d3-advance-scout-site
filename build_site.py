@@ -48,6 +48,9 @@ def main():
     os.makedirs(os.path.join(OUT, "data", "t"), exist_ok=True)
     shutil.copy2(os.path.join(SRC, "index.html"), os.path.join(OUT, "index.html"))
     add_playbook_card(os.path.join(OUT, "index.html"))
+    if os.path.exists(os.path.join(SRC, "playbook", "index.html")):      # Dugout Playbook page, at /playbook/
+        os.makedirs(os.path.join(OUT, "playbook"), exist_ok=True)
+        shutil.copy2(os.path.join(SRC, "playbook", "index.html"), os.path.join(OUT, "playbook", "index.html"))
     if os.path.exists(os.path.join(SRC, "sw.js")):          # keeps opened pages usable with no signal
         shutil.copy2(os.path.join(SRC, "sw.js"), os.path.join(OUT, "sw.js"))
     shutil.copy2(os.path.join(SRC, "data", "index.js"), os.path.join(OUT, "data", "index.js"))
